@@ -21,4 +21,15 @@
   --letter-spacing-tight: -0.02em;
   --letter-spacing-normal: 0;
   --letter-spacing-wide: 0.05em;
+
+  /* Button typography (antes en colors.css) */
+  --button-typography-font-weight: 500;
+  --button-typography-letter-spacing: 0;
+  --button-typography-font-size-xxs: 0.75rem;
+  --button-typography-font-size-xs: 0.8125rem;
+  --button-typography-font-size-s: 0.875rem;
+  --button-typography-font-size-m: 1rem;
+  --button-typography-font-size-l: 1.125rem;
+  --button-typography-font-size-xl: 1.25rem;
+  --button-typography-font-size-xxl: 1.375rem;
 }

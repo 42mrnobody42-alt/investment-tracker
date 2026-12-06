@@ -1,0 +1,7 @@
+/* Motion Vibrate del Button.
+   Fuente de verdad: branding/. */
+:root,
+[data-theme='light'] {
+  --motion-duration-vibrate: 2s;
+  --button-motion-vibrate-offset: 4px;
+}

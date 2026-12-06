@@ -2,6 +2,7 @@ import '@styles/app/app.css';
 
 import { useState } from 'react';
 
+import { ButtonMotionWave } from '@components/atoms/buttons/ButtonMotionWave';
 import { ASSETS } from '@shared/constants/assets';
 
 import reactLogo from '../assets/icons/react.svg';
@@ -24,9 +25,9 @@ function App() {
             Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
           </p>
         </div>
-        <button type="button" className="counter" onClick={() => setCount((count) => count + 1)}>
+        <ButtonMotionWave onClick={() => setCount((count) => count + 1)}>
           Count is {count}
-        </button>
+        </ButtonMotionWave>
       </section>
 
       <div className="ticks"></div>

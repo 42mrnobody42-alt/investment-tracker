@@ -1,0 +1,9 @@
+/* Alert del Design System.
+   Fuente de verdad: branding/. */
+:root,
+[data-theme='light'] {
+  --alert-padding: 12px 16px;
+  --alert-radius: 8px;
+  --alert-border-left-width: 4px;
+  --alert-bg-tint: #ff453a;
+}

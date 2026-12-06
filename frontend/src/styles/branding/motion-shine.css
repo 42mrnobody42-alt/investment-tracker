@@ -1,0 +1,7 @@
+/* Motion Shine del Button.
+   Fuente de verdad: branding/. */
+:root,
+[data-theme='light'] {
+  --motion-duration-shine: 2s;
+  --button-motion-shine-lift: -1px;
+}

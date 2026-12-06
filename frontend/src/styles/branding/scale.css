@@ -1,0 +1,10 @@
+/* Escalas del Design System (graduales y reutilizables por cualquier componente).
+   Fuente de verdad: branding/.
+   Nombres: --scale-<valor> (ej: --scale-0, --scale-0-97, --scale-2, --scale-2-5). */
+:root,
+[data-theme='light'] {
+  --scale-0: 0;
+  --scale-0-97: 0.97;
+  --scale-2: 2;
+  --scale-2-5: 2.5;
+}

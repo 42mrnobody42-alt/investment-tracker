@@ -1,0 +1,7 @@
+/* Outline del Design System.
+   Fuente de verdad: branding/. */
+:root,
+[data-theme='light'] {
+  --outline-offset: 2px;
+  --outline-width: 2px;
+}

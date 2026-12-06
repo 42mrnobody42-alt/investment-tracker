@@ -26,8 +26,8 @@
 }
 
 .button:focus-visible {
-  outline: 2px solid var(--color-brand-primary-hover);
-  outline-offset: 2px;
+  outline: var(--outline-width) solid var(--color-brand-primary-hover);
+  outline-offset: var(--outline-offset);
 }
 
 .primary {
@@ -135,7 +135,7 @@
 }
 
 .radiusNone {
-  border-radius: 0;
+  border-radius: var(--radius-none);
 }
 
 .radiusSm {
@@ -279,141 +279,141 @@
   }
 
   3% {
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--button-motion-vibrate-offset) * -1));
   }
 
   6% {
-    transform: translateX(4px);
+    transform: translateX(var(--button-motion-vibrate-offset));
   }
 
   9% {
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--button-motion-vibrate-offset) * -1));
   }
 
   12% {
-    transform: translateX(4px);
+    transform: translateX(var(--button-motion-vibrate-offset));
   }
 
   15% {
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--button-motion-vibrate-offset) * -1));
   }
 
   18% {
-    transform: translateX(4px);
+    transform: translateX(var(--button-motion-vibrate-offset));
   }
 
   21% {
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--button-motion-vibrate-offset) * -1));
   }
 
   24% {
-    transform: translateX(4px);
+    transform: translateX(var(--button-motion-vibrate-offset));
   }
 
   27% {
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--button-motion-vibrate-offset) * -1));
   }
 
   30% {
-    transform: translateX(4px);
+    transform: translateX(var(--button-motion-vibrate-offset));
   }
 
   33% {
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--button-motion-vibrate-offset) * -1));
   }
 
   36% {
-    transform: translateX(4px);
+    transform: translateX(var(--button-motion-vibrate-offset));
   }
 
   39% {
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--button-motion-vibrate-offset) * -1));
   }
 
   42% {
-    transform: translateX(4px);
+    transform: translateX(var(--button-motion-vibrate-offset));
   }
 
   45% {
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--button-motion-vibrate-offset) * -1));
   }
 
   48% {
-    transform: translateX(4px);
+    transform: translateX(var(--button-motion-vibrate-offset));
   }
 
   51% {
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--button-motion-vibrate-offset) * -1));
   }
 
   54% {
-    transform: translateX(4px);
+    transform: translateX(var(--button-motion-vibrate-offset));
   }
 
   57% {
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--button-motion-vibrate-offset) * -1));
   }
 
   60% {
-    transform: translateX(4px);
+    transform: translateX(var(--button-motion-vibrate-offset));
   }
 
   63% {
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--button-motion-vibrate-offset) * -1));
   }
 
   66% {
-    transform: translateX(4px);
+    transform: translateX(var(--button-motion-vibrate-offset));
   }
 
   69% {
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--button-motion-vibrate-offset) * -1));
   }
 
   72% {
-    transform: translateX(4px);
+    transform: translateX(var(--button-motion-vibrate-offset));
   }
 
   75% {
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--button-motion-vibrate-offset) * -1));
   }
 
   78% {
-    transform: translateX(4px);
+    transform: translateX(var(--button-motion-vibrate-offset));
   }
 
   81% {
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--button-motion-vibrate-offset) * -1));
   }
 
   84% {
-    transform: translateX(4px);
+    transform: translateX(var(--button-motion-vibrate-offset));
   }
 
   87% {
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--button-motion-vibrate-offset) * -1));
   }
 
   90% {
-    transform: translateX(4px);
+    transform: translateX(var(--button-motion-vibrate-offset));
   }
 
   93% {
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--button-motion-vibrate-offset) * -1));
   }
 
   96% {
-    transform: translateX(4px);
+    transform: translateX(var(--button-motion-vibrate-offset));
   }
 }
 
 .button:disabled {
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: var(--opacity-disabled);
 }
 
 .button:active:not(:disabled) {
-  transform: scale(0.97);
+  transform: scale(var(--scale-0-97));
 }
 
 /* Respeta prefers-reduced-motion (CA_04) */

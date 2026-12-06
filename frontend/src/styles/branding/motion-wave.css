@@ -1,0 +1,8 @@
+/* Motion Wave del Button.
+   Fuente de verdad: branding/. */
+:root,
+[data-theme='light'] {
+  --motion-duration-wave: 4s;
+  --button-motion-wave-ring-thin: 6px;
+  --button-motion-wave-ring-thick: 18px;
+}

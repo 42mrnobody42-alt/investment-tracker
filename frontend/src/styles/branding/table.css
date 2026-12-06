@@ -1,0 +1,7 @@
+/* Table del Design System.
+   Fuente de verdad: branding/. */
+:root,
+[data-theme='light'] {
+  --table-row-hover-bg: #f1f5f9;
+  --table-row-border: 1px solid #e2e8f0;
+}

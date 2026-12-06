@@ -178,7 +178,7 @@ stories, actualizar esta tabla, eliminar el ADR y tachar la fila en la tabla del
 
 ### TS-009 (completado)
 
-- 5 stories del Button: `Default`, `Variants`, `Sizes`, `States`, `DarkMode`
+- 6 stories del Button: `Default`, `Mobile`, `Tablet`, `Desktop`, `TvFhd`, `Tv4k`
 - 3 decoradores activos: `withPadding`, `withBackground`, `withViewport`
 - TODOs documentados para los 3 decoradores pendientes
 - 3 ADRs creados (ADR-0005, ADR-0006, ADR-0007)
@@ -271,10 +271,10 @@ ls storybook-static/        # debe contener index.html + assets/ + sb-*/
 
 ### Warnings esperados (no bloqueantes)
 
-| Warning                                                              | Origen                       | Estado   |
-| -------------------------------------------------------------------- | ---------------------------- | -------- |
-| \`Skipping docgen for .storybook/preview.tsx\`                          | \`react-docgen-typescript\`     | Aceptado |
-| \`Some chunks are larger than 500 kB after minification\`               | Vite (chunks de Storybook)   | Aceptado |
+| Warning                                                   | Origen                      | Estado   |
+| --------------------------------------------------------- | --------------------------- | -------- |
+| \`Skipping docgen for .storybook/preview.tsx\`            | \`react-docgen-typescript\` | Aceptado |
+| \`Some chunks are larger than 500 kB after minification\` | Vite (chunks de Storybook)  | Aceptado |
 
 Ambos son internos de Storybook/Vite, no del código del proyecto. Documentación
 detallada en [\`warnings-storybook.md\`](./warnings-storybook.md).
@@ -315,6 +315,16 @@ Y para el átomo DesignTokens (TS-010):
 - `frontend/src/components/DesignTokens/DesignTokens.stories.tsx`
 - `frontend/src/components/DesignTokens/index.ts`
 
+## Valores reales vs representación en Storybook (TS-148)
+
+**Los valores reales de los design tokens viven en `frontend/src/styles/branding/`**
+(17 archivos CSS por propiedad + 3 themes). **Storybook es solo la representación
+visual** de esos valores; no es la fuente de verdad.
+
+- **Fuente de verdad**: `frontend/src/styles/branding/` (ver [`design-tokens.md`](../../componentes/design-tokens.md)).
+- **Storybook**: representa los tokens en stories (`DesignTokens/Overview`, `Atoms/Button`, etc.) para validación visual.
+- **Regla**: si un token cambia en `branding/`, Storybook lo refleja automáticamente (porque las stories consumen `var(--...)`). No hay que duplicar valores en las stories.
+
 ## Configuracion del glob
 
 main.ts busca stories en:
@@ -328,7 +338,7 @@ Cualquier archivo .stories.tsx bajo src/ es detectado automaticamente.
 Las fuentes de la plataforma viven en \`frontend/src/styles/fuentes/\`:
 
 - \`fuentes.css\` — declara los \`@font-face\` para \`Inter\` (400/500/600/700) y \`JetBrains Mono\` (400/500).
-- \`Inter-*.woff2\`, \`JetBrainsMono-*.woff2\` — archivos referenciados con rutas relativas.
+- \`Inter-_.woff2\`, \`JetBrainsMono-_.woff2\` — archivos referenciados con rutas relativas.
 
 Storybook los carga vía \`preview.tsx\` → \`branding/typography.css\` → \`fuentes/fuentes.css\`.
 Vite los hashea al build (\`Inter-Regular-<hash>.woff2\`), aplicando cache inmutable.
@@ -386,14 +396,14 @@ Storybook muestra en cada build:
 Los 3 componentes de motion del Button tienen stories por dispositivo, con
 valores estáticos de `size` y `fontSize` basados en los estándares del proyecto:
 
-| Story | Viewport | `size` | `fontSize` | Fuente |
-| --- | --- | --- | --- | --- |
-| `Default` | — | `m` | (size) | — |
-| `Mobile` | 393×873 | `s` | `sm` | `mobile-chrome` / `mobile-android` / `mobile-safari` |
-| `Tablet` | 768×1024 | `m` | `base` | `tablet` (iPad portrait) |
-| `Desktop` | 1920×1080 | `m` | `base` | `desktop` |
-| `TvFhd` | 1920×1080 | `l` | `lg` | `tv-fhd` (fuente ≥18px, target ≥48px) |
-| `Tv4k` | 3840×2160 | `xl` | `xl` | `tv-4k` |
+| Story     | Viewport  | `size` | `fontSize` | Fuente                                               |
+| --------- | --------- | ------ | ---------- | ---------------------------------------------------- |
+| `Default` | —         | `m`    | (size)     | —                                                    |
+| `Mobile`  | 393×873   | `s`    | `sm`       | `mobile-chrome` / `mobile-android` / `mobile-safari` |
+| `Tablet`  | 768×1024  | `m`    | `base`     | `tablet` (iPad portrait)                             |
+| `Desktop` | 1920×1080 | `m`    | `base`     | `desktop`                                            |
+| `TvFhd`   | 1920×1080 | `l`    | `lg`       | `tv-fhd` (fuente ≥18px, target ≥48px)                |
+| `Tv4k`    | 3840×2160 | `xl`   | `xl`       | `tv-4k`                                              |
 
 **Criterio "usuario elige"**: los 3 componentes se evalúan visualmente en
 Storybook (`Atoms/ButtonMotionShine`, `Atoms/ButtonMotionWave`,
@@ -406,3 +416,16 @@ otros 2 se conservan como referencia.
 
 **Tema dark + ghost**: el texto usa `--color-brand-primary` (cian en dark) para
 no perderse sobre el fondo oscuro.
+
+---
+
+## Página principal usa ButtonMotionWave (TS-148)
+
+La página principal (`frontend/src/app/App.tsx`) usa `<ButtonMotionWave>` en lugar
+del botón nativo `.counter`. El botón mantiene el texto `Count is {count}` y el
+contador, y añade la onda expansiva de `ButtonMotionWave` en cada click.
+
+- **Componente**: `frontend/src/components/atoms/buttons/ButtonMotionWave/`
+- **Story**: `Atoms/ButtonMotionWave`
+- **Validación visual**: el botón de la página de inicio (`:3000`) debe verse y
+  comportarse como el de Storybook (`:3010`).

@@ -1,0 +1,10 @@
+/* Breakpoints del Design System.
+   Fuente de verdad: branding/. */
+:root,
+[data-theme='light'] {
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1920px;
+}

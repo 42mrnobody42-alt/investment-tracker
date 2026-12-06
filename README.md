@@ -1275,11 +1275,7 @@ en `docs/tecnica/04-frontend-react-css-moderno/`.
 **Principios rectores** (detalle completo en `docs/prompts/agente-frontend.md`):
 
 - **Design tokens de la identidad corporativa** centralizados en `frontend/src/styles/branding/` (creados en TS-144):
-  - `colors.css` — colores (`--color-*`, `--button-*`). Temas **light**, **dark** y **high-contrast** vía `[data-theme]`. Aprobada en TS-009 con accesibilidad WCAG 2.2 AA validada.
-  - `typography.css` — familias (`--font-sans`, `--font-mono`), escalas (`--font-size-*`), pesos, line-heights, letter-spacing. Importa `../fuentes/fuentes.css` (declara `@font-face` de Inter y JetBrains Mono).
-  - `layout.css` — grid, spacing (`--space-*`), breakpoints, z-index.
-  - `components.css` — radius, shadows, cards, tables, alerts.
-  - `motion.css` — duraciones, easings y stagger. Incluye los easings compuestos de péndulo (`--motion-easing-pendulum`, `--motion-easing-pendulum-damped`, con amplitud parametrizable vía `--motion-pendulum-amplitude`) y el retardo de barrido de página (`--motion-pasar-pagina`, con 4 direcciones: `sweepCellTlBr`, `sweepCellTrBl`, `sweepCellBlTr`, `sweepCellBrTl`).
+  - Los design tokens están centralizados en `frontend/src/styles/branding/`, organizados en 17 archivos CSS por propiedad (colors, typography, space, breakpoint, grid, z-index, radius, shadow, card, table, alert, opacity, outline, scale, motion, motion-wave, motion-shine, motion-vibrate) + `themes/{light,dark,high-contrast}.css` (solo colores). **Detalle completo**: [`docs/tecnica/04-frontend-react-css-moderno/componentes/design-tokens.md`](docs/tecnica/04-frontend-react-css-moderno/componentes/design-tokens.md).
   - **Preview visual**: [paleta-colores-corporativa.html](docs/tecnica/04-frontend-react-css-moderno/componentes/branding/paleta-colores-corporativa.html).
 - Separación por orientación: `views/horizontal/` (PC, tablet apaisada, Smart TV)
   y `views/vertical/` (móvil, tablet retrato). Sin mezclas.
@@ -1365,7 +1361,7 @@ Los design tokens se autoría en formato **DTCG 2025.10** (`$value`, `$type`) en
 
 - `frontend/src/app/providers/ThemeProvider.tsx`: gestiona el tema activo (`light | dark | high-contrast`) con persistencia en `localStorage` (clave `investment-tracker-theme`) y respeto a `prefers-color-scheme` si no hay preferencia guardada.
 - `frontend/src/shared/types/tokens.ts`: **autogenerado** por `npm run build:tokens`. Exporta el union `TokenName` con los 158 tokens válidos y el array `TOKEN_NAMES` (actualizado en TS-147: +14 tokens de duración y spacing).
-- Los 5 CSS de `branding/` (`colors.css`, `typography.css`, `layout.css`, `components.css`, `motion.css`) y `branding/themes/{light,dark,high-contrast}.css` son **generados** por Style Dictionary. No editar a mano.
+- Los archivos de `branding/` se editan con ayuda del agente (archivos y ediciones). Ya no se regeneran con Style Dictionary (TS-148). Los nombres de los tokens no cambian.
 - `index.css` importa los 5 CSS + 3 themes.
 - **Story**: `Providers/ThemeProvider` + `DesignTokens/Overview` + `DesignTokens/Compare`.
 
@@ -1911,7 +1907,6 @@ impacto real y gatillos de revisión) se documentan en:
         - **`atoms/`** - Átomos
           - **`buttons/`** - Botones (`.tsx`, `.module.css`, `.types.ts`, `.test.tsx`, `.stories.tsx`, `index.ts`): `Button/`, `ButtonMotionShine/`, `ButtonMotionWave/`, `ButtonMotionVibrate/`
           - **`DesignTokens/`** - Catálogo visual de tokens
-          - **`imported/`** - Tokens DTCG (`.tokens.json`) + generados (`.ts`, `.css`)
         - **`layout/`** - Layout (pendiente)
         - **`molecules/`** - Moléculas (pendiente)
         - **`organisms/`** - Organismos (pendiente)
@@ -1921,7 +1916,7 @@ impacto real y gatillos de revisión) se documentan en:
       - **`styles/`** - Estilos globales (`.css`)
         - `index.css` - Entry point
         - `app/app.css` - Estilos del starter
-        - **`branding/`** - Design tokens: `colors.css`, `typography.css`, `layout.css`, `components.css`, `motion.css`, `themes/{light,dark,high-contrast}.css`
+        - **`branding/`** - Design tokens (17 archivos): `colors.css`, `typography.css`, `space.css`, `breakpoint.css`, `grid.css`, `z-index.css`, `radius.css`, `shadow.css`, `card.css`, `table.css`, `alert.css`, `opacity.css`, `outline.css`, `scale.css`, `motion.css`, `motion-wave.css`, `motion-shine.css`, `motion-vibrate.css`, `themes/{light,dark,high-contrast}.css`
         - **`fuentes/`** - Fuentes self-hosted: `fuentes.css` + `.woff2` (Inter + JetBrains Mono)
       - **`assets/`** - Iconos técnicos e imágenes acopladas (import de bundler)
   - **`docs/`** - Documentación
@@ -2039,7 +2034,7 @@ impacto real y gatillos de revisión) se documentan en:
 - **Strict mode TS**: activado en `tsconfig.app.json` y `tsconfig.node.json` (`strict: true`, `noImplicitReturns`, `noImplicitOverride`, `forceConsistentCasingInFileNames`)
 - **Resolución de alias frontend**: nativa en Vite 8 (`resolve.tsconfigPaths: true`) + `frontend/tsconfig.paths.json`. Alias: `@app`, `@components`, `@views`, `@shared`, `@i18n`, `@styles`. Funcionan tanto para módulos TS/TSX como para CSS (gracias al soporte nativo de Vite 8).
 - **Pineo frontend**: `frontend/.npmrc` con `save-exact=true`
-- **Design tokens del frontend**: `frontend/src/styles/branding/` — `colors.css` (color + button + 7 spacing + 7 font-size), `typography.css`, `layout.css`, `components.css`, `motion.css` (11 niveles de duración + 5 subniveles + shine/wave/vibrate) + `themes/{light,dark,high-contrast}.css`. Paleta aprobada en TS-009. Preview visual: [`paleta-colores-corporativa.html`](docs/tecnica/04-frontend-react-css-moderno/componentes/branding/paleta-colores-corporativa.html). Accesibilidad WCAG 2.2 AA validada. Actualizado en TS-147.
+- **Design tokens del frontend**: `frontend/src/styles/branding/` — 17 archivos CSS por propiedad (`colors.css`, `typography.css`, `space.css`, `breakpoint.css`, `grid.css`, `z-index.css`, `radius.css`, `shadow.css`, `card.css`, `table.css`, `alert.css`, `opacity.css`, `outline.css`, `scale.css`, `motion.css`, `motion-wave.css`, `motion-shine.css`, `motion-vibrate.css`) + `themes/{light,dark,high-contrast}.css` (solo colores). Paleta aprobada en TS-009. Preview visual: [`paleta-colores-corporativa.html`](docs/tecnica/04-frontend-react-css-moderno/componentes/branding/paleta-colores-corporativa.html). Accesibilidad WCAG 2.2 AA validada. Actualizado en TS-148.
 - **Storybook frontend**: 10.6.1 (puerto dev `3010`), autodocs global, 3 decoradores activos (`withPadding`, `withBackground`, `withViewport`) — ver [`docs/tecnica/04-frontend-react-css-moderno/convenciones/storybook.md`](docs/tecnica/04-frontend-react-css-moderno/convenciones/storybook.md)
 - **Política de seguridad frontend**: 🚫 **NO ejecutar** `npm audit fix --force` ni `--legacy-peer-deps`. Vulnerabilidades aceptadas en [`docs/tecnica/04-frontend-react-css-moderno/seguridad/cvss-deuda-seguridad.md`](docs/tecnica/04-frontend-react-css-moderno/seguridad/cvss-deuda-seguridad.md). Política completa en [ADR-0004](docs/tecnica/04-frontend-react-css-moderno/deuda-tecnica/vulnerabilidades-policy.md).
 - **Servidor Web**: Tomcat 10 (embebido en Spring Boot)
