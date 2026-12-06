@@ -22,9 +22,6 @@
   --motion-duration-fast3: 0.25s;
   --motion-duration-fast4: 0.3s;
   --motion-duration-fast5: 0.4s;
-  --motion-duration-shine: 2s;
-  --motion-duration-wave: 4s;
-  --motion-duration-vibrate: 2s;
   --motion-easing-linear: linear;
   --motion-easing-in: cubic-bezier(0.4, 0, 1, 1);
   --motion-easing-out: cubic-bezier(0, 0, 0.2, 1);

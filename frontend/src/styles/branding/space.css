@@ -1,0 +1,23 @@
+/* Espaciado del Design System (space-* + button-spacing-*).
+   Fuente de verdad: branding/. */
+:root,
+[data-theme='light'] {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 40px;
+  --space-8: 64px;
+  --space-10: 80px;
+
+  /* Button spacing (antes en colors.css) */
+  --button-spacing-gap: 8px;
+  --button-spacing-padding-xxs: 4px 8px;
+  --button-spacing-padding-xs: 6px 12px;
+  --button-spacing-padding-s: 8px 16px;
+  --button-spacing-padding-m: 8px 24px;
+  --button-spacing-padding-l: 16px 32px;
+  --button-spacing-padding-xl: 16px 40px;
+  --button-spacing-padding-xxl: 20px 48px;
+}

@@ -685,12 +685,27 @@ Los assets viven en dos ubicaciones según su propósito. Ver ADR-0003
 ## 9. Estilos y theming
 
 - CSS moderno: custom properties, clamp(), min(), max(), container queries, :has(), color-mix(), nesting nativo.
-- Todos los design tokens viven en `frontend/src/styles/branding/` (creados en TS-144):
-  - `colors.css` — colores (`--color-*`, `--button-*`). Temas light, dark y **high-contrast** vía `[data-theme]`.
-  - `typography.css` — familias (`--font-sans`, `--font-mono`), escalas (`--font-size-*`), pesos, line-heights, letter-spacing. Importa `../fuentes/fuentes.css` que declara los `@font-face` (Inter + JetBrains Mono).
-  - `layout.css` — grid, spacing (`--space-*`), breakpoints, z-index.
-  - `components.css` — radius, shadows, cards, tables, alerts.
-  - `motion.css` — duraciones, easings y stagger (ver §24). Incluye los easings compuestos de péndulo (`--motion-easing-pendulum`, `--motion-easing-pendulum-damped`, amplitud parametrizable vía `--motion-pendulum-amplitude`) y el retardo de barrido de página (`--motion-pasar-pagina`, con 4 direcciones diagonales: `sweepCellTlBr`, `sweepCellTrBl`, `sweepCellBlTr`, `sweepCellBrTl`).
+- Todos los design tokens viven en `frontend/src/styles/branding/`, organizados en **17 archivos CSS por propiedad** (creados en TS-144, reorganizados en TS-148):
+  - `colors.css` — `--color-*`. Temas light, dark y **high-contrast** vía `[data-theme]`.
+  - `typography.css` — `--font-*`, `--font-size-*`, `--font-weight-*`, `--line-height-*`, `--letter-spacing-*`, `--button-typography-*`.
+  - `space.css` — `--space-*`, `--button-spacing-*`, `--button-gap-*`.
+  - `breakpoint.css` — `--breakpoint-*`.
+  - `grid.css` — `--grid-*`.
+  - `z-index.css` — `--z-index-*`.
+  - `radius.css` — `--radius-*` + `--radius-none`.
+  - `shadow.css` — `--shadow-*`.
+  - `card.css` — `--card-*`.
+  - `table.css` — `--table-*`.
+  - `alert.css` — `--alert-*`.
+  - `opacity.css` — `--opacity-*`.
+  - `outline.css` — `--outline-width`, `--outline-offset`.
+  - `scale.css` — `--scale-*` (graduales: 0, 0.97, 2, 2.5).
+  - `motion.css` — `--motion-duration-*`, `--motion-easing-*`, `--motion-stagger-*`.
+  - `motion-wave.css` — `--motion-duration-wave`, `--button-motion-wave-ring-thin`, `--button-motion-wave-ring-thick`.
+  - `motion-shine.css` — `--motion-duration-shine`, `--button-motion-shine-lift`.
+  - `motion-vibrate.css` — `--motion-duration-vibrate`, `--button-motion-vibrate-offset`.
+  - `themes/{light,dark,high-contrast}.css` — solo `--color-*` por tema.
+  - **Detalle completo**: [`docs/tecnica/04-frontend-react-css-moderno/componentes/design-tokens.md`](../tecnica/04-frontend-react-css-moderno/componentes/design-tokens.md).
 - **No existe `styles/tokens.css`** — la estructura `tokens.css` + `themes/` fue reemplazada por los 5 archivos de `styles/branding/`.
 - **Temas light/dark/high-contrast** con `data-theme` en `<html>`. Todos viven dentro de `paleta-colores-corporativa.css` (no existe `themes/`).
 - Breakpoints definidos una sola vez en frontend/src/shared/constants/breakpoints.ts y expuestos como custom properties.
@@ -975,40 +990,21 @@ Reglas:
 
 Relacionado: [`proxy-developer.md`](../tecnica/04-frontend-react-css-moderno/convenciones/proxy-developer.md) (proxy `/api` → `:7700`).
 
-### Backup de branding y flujo de tokens (FT-002)
+### Backup de branding y flujo de tokens (FT-002, actualizado TS-148)
 
-Los 5 CSS de `frontend/src/styles/branding/` tienen backup en
-`frontend/src/styles/branding/` (rollback documentado).
+Los 17 archivos CSS de `frontend/src/styles/branding/` son la **fuente de verdad**
+de los design tokens. Se editan con ayuda del agente (archivos y ediciones). Ya no
+se regeneran con Style Dictionary (TS-148).
 
-El flujo de autoría de tokens (DTCG escrito a mano + Style Dictionary v5) está en
-`docs/tecnica/04-frontend-react-css-moderno/flujo-de-trabajo/tokens-css/00_alcance.md`.
+Los temas (light/dark/high-contrast) viven en `frontend/src/styles/branding/themes/*.css`
+y solo contienen `--color-*`.
 
-Los temas (light/dark/high-contrast) viven en
-`frontend/src/components/imported/themes/*.tokens.json`.
+**Detalle completo**: [`docs/tecnica/04-frontend-react-css-moderno/componentes/design-tokens.md`](../tecnica/04-frontend-react-css-moderno/componentes/design-tokens.md).
 
-### Tokens DTCG y Style Dictionary (TS-023)
-
-Los design tokens se autoría en formato DTCG (`$value`/`$type`) en
-`frontend/src/components/imported/`. Style Dictionary v5 **no soporta
-completamente DTCG 2025.10**, por eso el pipeline convierte a formato legacy
-antes del build (script `frontend/scripts/convert-to-sd-format.mjs`).
-
-**Separación de responsabilidades**:
-
-- `brand-overrides/` — valores base de marca (cyan, semánticos, tipografía, motion).
-- `themes/` — overrides por tema (light/dark/high-contrast).
-- `atoms/` + `layout/` — estructura (no dependen del tema).
-- `generated/` — artefactos del build (CSS gitignored, TS commiteados).
-
-**Regla**: `frontend/src/styles/branding/` sigue siendo la fuente de verdad
-hasta TS-024. Los tokens generados son **paralelos**, no sustituyen al branding.
-El componente `DesignTokens/Compare` verifica la paridad visual.
-
-### ThemeProvider y tokens.ts (TS-024)
+### ThemeProvider (TS-024, actualizado TS-148)
 
 - **`frontend/src/app/providers/ThemeProvider.tsx`**: obligatorio para cualquier vista que necesite cambiar el tema. Expone `useTheme()` con `{ theme, setTheme, toggleTheme }`. Persiste en `localStorage` (`investment-tracker-theme`) y respeta `prefers-color-scheme` en primer mount.
-- **`frontend/src/shared/types/tokens.ts`**: autogenerado. El union `TokenName` lista los 111 tokens válidos. Importar `TokenName` cuando se necesite type-safety en nombres de custom property.
-- **`frontend/src/styles/branding/`**: 5 archivos (`colors.css`, `typography.css`, `layout.css`, `components.css`, `motion.css`) + 3 themes (`themes/{light,dark,high-contrast}.css`). **No editar a mano**, se regeneran con `npm run build:tokens`.
+- **`frontend/src/styles/branding/`**: 17 archivos CSS por propiedad + 3 themes (`themes/{light,dark,high-contrast}.css`, solo colores). Se editan con ayuda del agente (archivos y ediciones). Ya no se regeneran con Style Dictionary (TS-148).
 - **Regla**: ningún componente nuevo puede usar nombres de token viejos (`--color-brand-primary`, `--button-*`, `--z-*`, etc.). Usar los nombres DTCG (`--color-brand-primary`, `--button-*`, `--z-index-*`, etc.).
 
 ### 14.12 Proxy de desarrollo `/api` (`vite.config.ts`)
@@ -1596,6 +1592,17 @@ Además de las reglas de §17:
 8. Actualizar §24.5 si se añade una sección nueva a `initPage` con su efecto correspondiente.
 9. **Nunca hardcodear colores, tamaños, formas o velocidades** en los componentes de motion. Todo se expone por props con tokens y defaults documentados.
 10. **`SineWaveButton` no hereda de `Button`**. Si en el futuro se necesita compartir estilos, se extrae un hook (`useButtonStyles`) y se reutiliza, sin herencia de componentes.
+
+---
+
+### Regla de design tokens (TS-148)
+
+1. **Todo valor visual** (color, spacing, tipografía, radius, shadow, z-index, opacidad, outline, scale, motion) debe consumirse desde `frontend/src/styles/branding/` con `var(--...)`. **Prohibido hardcodear** `2px`, `5s`, `#0f172a`, `z-index: 1300`, `scale(0.97)`, etc.
+2. **Si falta un token**, se crea en el archivo correspondiente por propiedad de `branding/` (`space.css`, `radius.css`, `grid.css`, `z-index.css`, `shadow.css`, `typography.css`, `motion.css`, etc.). Si es transversal, se elige el archivo de la propiedad más cercana. **No se hardcodea**.
+3. **Excepción**: efectos especiales, modernos o llamativos (animaciones complejas, gradientes únicos) pueden vivir en el CSS del componente, pero deben documentarse y justificarse en el PR.
+4. **Los nombres de los tokens no cambian** una vez creados.
+5. **`branding/` se edita con ayuda del agente** (archivos y ediciones). Ya no se regenera con Style Dictionary (TS-148).
+6. **Storybook es representación, no fuente de verdad**: los valores reales están en `branding/`. Ver [`design-tokens.md`](../tecnica/04-frontend-react-css-moderno/componentes/design-tokens.md).
 
 ---
 

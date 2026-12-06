@@ -517,6 +517,14 @@ Servicios para que el usuario autenticado consulte y modifique **su propio** per
     y `docs/tecnica/04-frontend-react-css-moderno/diagramas/secuencia/proxy-api-dev.md`.
     Guía completa: `docs/tecnica/04-frontend-react-css-moderno/convenciones/proxy-developer.md`.
 
+39. **Seguir el procedimiento de Gestión del Proyecto para cualquier issue**.
+    Antes de trabajar en un issue (tocar código, crear rama, mover issue), el
+    agente DEBE seguir el procedimiento de `## 📊 Gestión del Proyecto`, que
+    incluye el **plan de trabajo por issue** (objetivo, cambios, cómo, fases,
+    validaciones, riesgos) publicado como comentario en el issue y aprobado
+    por el usuario. Sin plan aprobado, no se avanza. Ver "Plan de trabajo por
+    issue" en la sección de Gestión del Proyecto.
+
 ## 📊 Gestión del Proyecto
 
 ### Tablero
@@ -578,9 +586,39 @@ y se vincula como **sub-issue** del nivel inmediatamente superior.
 > `In review` (segunda palabra en **minúscula**). El script `kanban-move.sh`
 > acepta alias case-insensitive.
 
+### Plan de trabajo por issue (obligatorio)
+
+Antes de tocar código, crear una rama o mover un issue, el agente DEBE presentar
+al usuario un **plan de trabajo** derivado de la información y los criterios de
+aceptación del issue. El plan debe incluir: **objetivo**, **cambios a realizar**,
+**cómo se hará**, **pasos a seguir (fases)**, **validaciones** y **riesgos y
+dependencias**.
+
+El plan se publica como **comentario en el issue** (usando
+`gh issue comment <N> --body-file <plan.md>`) y queda registrado antes de
+empezar. El usuario lo revisa y da el OK explícito. **Sin OK, no se avanza**
+(Regla 0).
+
+**Ejemplo aplicado**: ver el plan de trabajo de la issue **TS-148 (#782)** en
+los comentarios del issue.
+
 ### Flujo obligatorio de la IA por cada unidad de trabajo
 
 **Antes de empezar cualquier CAP / FT / US / TS:**
+
+**0. Presentar el plan de trabajo y obtener aprobación del usuario (obligatorio)**
+
+Antes de consultar el tablero, crear la rama o mover el issue, el agente DEBE:
+
+1. Leer el issue (título, body, CAs, dependencias) y el contexto disponible.
+2. Redactar un **plan de trabajo** con: objetivo, cambios a realizar, cómo se hará, fases, validaciones y riesgos.
+3. Publicarlo como comentario en el issue:
+   ```bash
+   gh issue comment <N> --body-file /tmp/plan-<N>.md
+   ```
+4. **Esperar el OK explícito del usuario.** Sin OK, no se avanza (Regla 0 y Regla 39).
+
+> El detalle del plan de trabajo vive en ["Plan de trabajo por issue"](#plan-de-trabajo-por-issue-obligatorio) de esta misma sección.
 
 **1. Consultar el estado actual del issue en el tablero**
 
@@ -689,8 +727,6 @@ usa Closes #N; si no, forzar manualmente):
 ```bash
 ./scripts/kanban-move.sh <N> done
 ```
-
-### Scripts disponibles
 
 ### Scripts disponibles
 

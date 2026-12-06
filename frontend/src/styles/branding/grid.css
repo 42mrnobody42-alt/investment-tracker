@@ -1,0 +1,8 @@
+/* Grid del Design System.
+   Fuente de verdad: branding/. */
+:root,
+[data-theme='light'] {
+  --grid-columns: 12;
+  --grid-gutter: 16px;
+  --grid-container-max-width: 1280px;
+}

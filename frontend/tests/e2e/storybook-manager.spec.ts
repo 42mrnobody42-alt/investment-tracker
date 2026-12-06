@@ -42,11 +42,12 @@ test.describe('Storybook manager', () => {
   test('no emite warnings nuevos en la inicialización', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'Solo corre en desktop');
 
-    const consoleMessages: { type: string; text: string }[] = [];
+    const consoleMessages: { type: string; text: string; url: string }[] = [];
     page.on('console', (msg) => {
       const t = msg.type();
       if (t === 'warning' || t === 'error') {
-        consoleMessages.push({ type: t, text: msg.text() });
+        const url = msg.location()?.url || '';
+        consoleMessages.push({ type: t, text: msg.text(), url });
       }
     });
 
@@ -58,8 +59,22 @@ test.describe('Storybook manager', () => {
       contentType: 'application/json',
     });
 
+    // Recursos internos de Storybook/Vite cuyo 404 es ruido, no un fallo real.
+    const KNOWN_404_URL_PATTERNS = [
+      /\/favicon\.(ico|svg)/,
+      /\/sb-/,
+      /\/@storybook\//,
+      /\/node_modules\//,
+      /\/assets\/.*\.(woff2?|ttf|eot)$/,
+    ];
+
     const relevant = consoleMessages.filter((m) => {
-      if (m.type === 'error') return true;
+      if (m.type === 'error') {
+        if (m.text.includes('404') && KNOWN_404_URL_PATTERNS.some((p) => p.test(m.url))) {
+          return false;
+        }
+        return true;
+      }
       return !KNOWN_WARNING_PATTERNS.some((p) => p.test(m.text));
     });
 

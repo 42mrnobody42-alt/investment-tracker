@@ -1,0 +1,10 @@
+/* Opacidades del Design System.
+   Fuente de verdad: branding/. */
+:root,
+[data-theme='light'] {
+  --opacity-transparent: 0;
+  --opacity-disabled: 0.6;
+  --opacity-wave-thin: 0.35;
+  --opacity-wave-thick: 0.75;
+  --opacity-shine: 0.55;
+}

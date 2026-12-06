@@ -26,8 +26,8 @@
 }
 
 .button:focus-visible {
-  outline: 2px solid var(--color-brand-primary-hover);
-  outline-offset: 2px;
+  outline: var(--outline-width) solid var(--color-brand-primary-hover);
+  outline-offset: var(--outline-offset);
 }
 
 .primary {
@@ -135,7 +135,7 @@
 }
 
 .radiusNone {
-  border-radius: 0;
+  border-radius: var(--radius-none);
 }
 
 .radiusSm {
@@ -274,36 +274,36 @@
     currentcolor 68%,
     transparent 75%
   );
-  opacity: 0;
+  opacity: var(--opacity-transparent);
   transform: translateX(-100%) skewX(-20deg);
   animation: ts147-shine-sweep var(--motion-duration-shine) var(--motion-easing-out);
 }
 
 @keyframes ts147-shine-sweep {
   from {
-    opacity: 0;
+    opacity: var(--opacity-transparent);
     transform: translateX(-100%) skewX(-20deg);
   }
 
   to {
-    opacity: 0.55;
+    opacity: var(--opacity-shine);
     transform: translateX(200%) skewX(-20deg);
   }
 }
 
 .button:disabled {
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: var(--opacity-disabled);
 }
 
 .button:active:not(:disabled) {
-  transform: scale(0.97);
+  transform: scale(var(--scale-0-97));
 }
 
 /* Lift del botón en hover/focus (CA_01) */
 .shine:hover:not(:disabled),
 .shine:focus-visible:not(:disabled) {
-  transform: translateY(-1px);
+  transform: translateY(var(--button-motion-shine-lift));
 }
 
 /* Respeta prefers-reduced-motion (CA_04) */
