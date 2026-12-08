@@ -11,6 +11,9 @@ export type ButtonMotionVibrateLineHeight = 'tight' | 'normal' | 'relaxed';
 export type ButtonMotionVibrateLetterSpacing = 'tight' | 'normal' | 'wide';
 export type ButtonMotionVibrateTheme = 'light' | 'dark' | 'high-contrast';
 
+export type ButtonMotionVibrateMaxWidth =
+  'auto' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '15%' | '30%' | '50%' | '70%' | '100%' | 'none';
+
 export interface ButtonMotionVibrateProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonMotionVibrateVariant;
   size?: ButtonMotionVibrateSize;
@@ -23,5 +26,6 @@ export interface ButtonMotionVibrateProps extends ButtonHTMLAttributes<HTMLButto
   fontWeight?: ButtonMotionVibrateFontWeight;
   lineHeight?: ButtonMotionVibrateLineHeight;
   letterSpacing?: ButtonMotionVibrateLetterSpacing;
+  maxWidth?: ButtonMotionVibrateMaxWidth;
   theme?: ButtonMotionVibrateTheme;
 }

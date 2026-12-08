@@ -16,6 +16,7 @@ export function ButtonMotionVibrate({
   children,
   onClick,
   theme,
+  maxWidth = 'auto',
   radius = 'md',
   shadow = 'sm',
   fontFamily = 'sans',
@@ -31,6 +32,13 @@ export function ButtonMotionVibrate({
 
   useEffect(() => () => timers.current.forEach((t) => clearTimeout(t)), []);
 
+  const maxWidthClass = (() => {
+    if (!maxWidth || maxWidth === 'auto') return '';
+    if (maxWidth === 'none') return styles.mwNone;
+    if (maxWidth.endsWith('%')) return styles[`mwP${maxWidth.replace('%', '')}`];
+    return styles[`mw${cap(maxWidth)}`];
+  })();
+
   const classes = [
     styles.button,
     styles[variant],
@@ -43,10 +51,13 @@ export function ButtonMotionVibrate({
     styles[`ls${cap(letterSpacing)}`],
     fontSize ? styles[`fs${fontSize === '2xl' ? '2xl' : cap(fontSize)}`] : '',
     isVibrating ? styles.vibrating : '',
+    maxWidthClass,
     className,
   ]
     .filter((c): c is string => Boolean(c))
     .join(' ');
+
+  const labelText = typeof children === 'string' ? children : undefined;
 
   return (
     <button
@@ -55,6 +66,7 @@ export function ButtonMotionVibrate({
       disabled={disabled || loading}
       aria-busy={loading}
       data-theme={theme}
+      data-max-width={maxWidth}
       data-vibrate-count={clickCount}
       onClick={(e) => {
         // Forzar re-disparo: quitar clase, reflow, poner clase
@@ -71,7 +83,9 @@ export function ButtonMotionVibrate({
       }}
       {...rest}
     >
-      <span className={styles.label}>{children}</span>
+      <span className={styles.label} title={labelText}>
+        {children}
+      </span>
     </button>
   );
 }

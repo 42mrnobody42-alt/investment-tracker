@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ButtonMotionShine } from './ButtonMotionShine';
 
 const meta: Meta<typeof ButtonMotionShine> = {
-  title: 'Atoms/ButtonMotionShine',
+  title: 'Atoms/buttons/ButtonMotionShine',
   component: ButtonMotionShine,
   argTypes: {
     children: { control: 'text' },
@@ -17,6 +17,10 @@ const meta: Meta<typeof ButtonMotionShine> = {
     lineHeight: { control: 'select', options: ['tight', 'normal', 'relaxed'] },
     letterSpacing: { control: 'select', options: ['tight', 'normal', 'wide'] },
     theme: { control: 'select', options: [undefined, 'light', 'dark', 'high-contrast'] },
+    maxWidth: {
+      control: 'select',
+      options: ['auto', 'xs', 'sm', 'md', 'lg', 'xl', '15%', '30%', '50%', '70%', '100%', 'none'],
+    },
     loading: { control: 'boolean' },
     disabled: { control: 'boolean' },
   },
@@ -103,5 +107,20 @@ export const Tv4k: Story = {
   parameters: {
     viewport: { defaultViewport: 'tv' },
     docs: { description: { story: '3840×2160 (tv-4k)' } },
+  },
+};
+
+export const MaxWidthDemo: Story = {
+  args: {
+    children: 'Este es un texto muy largo que debería recortarse con ellipsis',
+    maxWidth: 'lg',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Texto largo con maxWidth="lg" (320px). Debe recortar con ... y mostrar tooltip al hover.',
+      },
+    },
   },
 };

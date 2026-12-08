@@ -5,6 +5,8 @@
   gap: var(--button-spacing-gap);
   align-items: center;
   justify-content: center;
+  min-width: var(--button-min-width-mobile-s);
+  max-width: var(--button-max-width-mobile-s);
   padding: var(--button-spacing-padding-m);
   overflow: hidden;
   font-family: var(--font-sans);
@@ -261,6 +263,10 @@
 .label {
   position: relative;
   z-index: calc(var(--z-index-base) + 1);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .vibrating {
@@ -421,4 +427,86 @@
   .vibrating {
     animation: none;
   }
+}
+
+/* Anchos de botón por breakpoint (TS-145).
+   min-width/max-width consumen los tokens de space.css.
+   El texto se recorta con ellipsis si excede el max-width. */
+
+@media (width >= 480px) {
+  .button {
+    min-width: var(--button-min-width-mobile-m);
+    max-width: var(--button-max-width-mobile-m);
+  }
+}
+
+@media (width >= 640px) {
+  .button {
+    min-width: var(--button-min-width-mobile-l);
+    max-width: var(--button-max-width-mobile-l);
+  }
+}
+
+@media (width >= 768px) {
+  .button {
+    min-width: var(--button-min-width-tablet);
+    max-width: var(--button-max-width-tablet);
+  }
+}
+
+@media (width >= 1024px) {
+  .button {
+    min-width: var(--button-min-width-desktop);
+    max-width: var(--button-max-width-desktop);
+  }
+}
+
+@media (width >= 1280px) {
+  .button {
+    min-width: var(--button-min-width-tv-fhd);
+    max-width: var(--button-max-width-tv-fhd);
+  }
+}
+
+@media (width >= 2560px) {
+  .button {
+    min-width: var(--button-min-width-tv-4k);
+    max-width: var(--button-max-width-tv-4k);
+  }
+}
+
+/* maxWidth prop (TS-145) — override por instancia.
+   Van al final para ganar a los @media de breakpoint (misma especificidad). */
+.mwXs {
+  max-width: var(--button-max-width-xs);
+}
+.mwSm {
+  max-width: var(--button-max-width-sm);
+}
+.mwMd {
+  max-width: var(--button-max-width-md);
+}
+.mwLg {
+  max-width: var(--button-max-width-lg);
+}
+.mwXl {
+  max-width: var(--button-max-width-xl);
+}
+.mwP15 {
+  max-width: var(--button-max-width-p15);
+}
+.mwP30 {
+  max-width: var(--button-max-width-p30);
+}
+.mwP50 {
+  max-width: var(--button-max-width-p50);
+}
+.mwP70 {
+  max-width: var(--button-max-width-p70);
+}
+.mwP100 {
+  max-width: var(--button-max-width-p100);
+}
+.mwNone {
+  max-width: var(--button-max-width-none);
 }

@@ -20,4 +20,40 @@
   --button-spacing-padding-l: 16px 32px;
   --button-spacing-padding-xl: 16px 40px;
   --button-spacing-padding-xxl: 20px 48px;
+
+  /* Button width limits por breakpoint (TS-145). */
+  /* Cálculo mobile: 3 botones con gap y padding en el ancho más pequeño. */
+  --button-min-width-mobile-s: calc(
+    (100vw - (var(--space-2) * 2) - (var(--button-spacing-gap) * 2)) / 3
+  );
+  --button-max-width-mobile-s: 100%;
+  --button-min-width-mobile-m: calc(
+    (100vw - (var(--space-2) * 2) - (var(--button-spacing-gap) * 2)) / 3
+  );
+  --button-max-width-mobile-m: 100%;
+  --button-min-width-mobile-l: calc(
+    (100vw - (var(--space-2) * 2) - (var(--button-spacing-gap) * 2)) / 3
+  );
+  --button-max-width-mobile-l: 100%;
+  --button-min-width-tablet: 120px;
+  --button-max-width-tablet: 320px;
+  --button-min-width-desktop: 120px;
+  --button-max-width-desktop: 320px;
+  --button-min-width-tv-fhd: 160px;
+  --button-max-width-tv-fhd: 400px;
+  --button-min-width-tv-4k: 200px;
+  --button-max-width-tv-4k: 480px;
+
+  /* Button max-width por tamaño y porcentaje (TS-145, prop maxWidth). */
+  --button-max-width-xs: 120px;
+  --button-max-width-sm: 160px;
+  --button-max-width-md: 240px;
+  --button-max-width-lg: 320px;
+  --button-max-width-xl: 400px;
+  --button-max-width-p15: 15%;
+  --button-max-width-p30: 30%;
+  --button-max-width-p50: 50%;
+  --button-max-width-p70: 70%;
+  --button-max-width-p100: 100%;
+  --button-max-width-none: none;
 }

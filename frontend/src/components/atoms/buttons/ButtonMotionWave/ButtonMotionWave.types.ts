@@ -11,6 +11,9 @@ export type ButtonMotionWaveLineHeight = 'tight' | 'normal' | 'relaxed';
 export type ButtonMotionWaveLetterSpacing = 'tight' | 'normal' | 'wide';
 export type ButtonMotionWaveTheme = 'light' | 'dark' | 'high-contrast';
 
+export type ButtonMotionWaveMaxWidth =
+  'auto' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '15%' | '30%' | '50%' | '70%' | '100%' | 'none';
+
 export interface ButtonMotionWaveProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonMotionWaveVariant;
   size?: ButtonMotionWaveSize;
@@ -23,5 +26,6 @@ export interface ButtonMotionWaveProps extends ButtonHTMLAttributes<HTMLButtonEl
   fontWeight?: ButtonMotionWaveFontWeight;
   lineHeight?: ButtonMotionWaveLineHeight;
   letterSpacing?: ButtonMotionWaveLetterSpacing;
+  maxWidth?: ButtonMotionWaveMaxWidth;
   theme?: ButtonMotionWaveTheme;
 }

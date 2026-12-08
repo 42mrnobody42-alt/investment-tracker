@@ -16,6 +16,7 @@ export function ButtonMotionShine({
   children,
   onClick,
   theme,
+  maxWidth = 'auto',
   radius = 'md',
   shadow = 'sm',
   fontFamily = 'sans',
@@ -29,6 +30,13 @@ export function ButtonMotionShine({
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach((t) => clearTimeout(t)), []);
 
+  const maxWidthClass = (() => {
+    if (!maxWidth || maxWidth === 'auto') return '';
+    if (maxWidth === 'none') return styles.mwNone;
+    if (maxWidth.endsWith('%')) return styles[`mwP${maxWidth.replace('%', '')}`];
+    return styles[`mw${cap(maxWidth)}`];
+  })();
+
   const classes = [
     styles.button,
     styles[variant],
@@ -40,10 +48,13 @@ export function ButtonMotionShine({
     styles[`lh${cap(lineHeight)}`],
     styles[`ls${cap(letterSpacing)}`],
     fontSize ? styles[`fs${fontSize === '2xl' ? '2xl' : cap(fontSize)}`] : '',
+    maxWidthClass,
     className,
   ]
     .filter((c): c is string => Boolean(c))
     .join(' ');
+
+  const labelText = typeof children === 'string' ? children : undefined;
 
   return (
     <button
@@ -52,6 +63,7 @@ export function ButtonMotionShine({
       disabled={disabled || loading}
       aria-busy={loading}
       data-theme={theme}
+      data-max-width={maxWidth}
       onClick={(e) => {
         const id = Date.now() + Math.random();
         setWaves((p) => [...p, id]);
@@ -62,7 +74,9 @@ export function ButtonMotionShine({
       }}
       {...rest}
     >
-      <span className={styles.label}>{children}</span>
+      <span className={styles.label} title={labelText}>
+        {children}
+      </span>
       {waves.map((id) => (
         <span key={id} className={styles.shineWave} aria-hidden="true" />
       ))}

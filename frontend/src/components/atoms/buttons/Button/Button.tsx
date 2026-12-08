@@ -13,6 +13,7 @@ export function Button({
   className,
   children,
   theme,
+  maxWidth = 'auto',
   radius = 'md',
   shadow = 'sm',
   fontFamily = 'sans',
@@ -22,6 +23,13 @@ export function Button({
   fontSize,
   ...rest
 }: ButtonProps) {
+  const maxWidthClass = (() => {
+    if (!maxWidth || maxWidth === 'auto') return '';
+    if (maxWidth === 'none') return styles.mwNone;
+    if (maxWidth.endsWith('%')) return styles[`mwP${maxWidth.replace('%', '')}`];
+    return styles[`mw${cap(maxWidth)}`];
+  })();
+
   const classes = [
     styles.button,
     styles[variant],
@@ -33,10 +41,13 @@ export function Button({
     styles[`lh${cap(lineHeight)}`],
     styles[`ls${cap(letterSpacing)}`],
     fontSize ? styles[`fs${fontSize === '2xl' ? '2xl' : cap(fontSize)}`] : '',
+    maxWidthClass,
     className,
   ]
     .filter((c): c is string => Boolean(c))
     .join(' ');
+
+  const labelText = typeof children === 'string' ? children : undefined;
 
   return (
     <button
@@ -45,9 +56,12 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading}
       data-theme={theme}
+      data-max-width={maxWidth}
       {...rest}
     >
-      {children}
+      <span className={styles.label} title={labelText}>
+        {children}
+      </span>
     </button>
   );
 }

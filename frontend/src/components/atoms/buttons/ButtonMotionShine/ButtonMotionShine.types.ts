@@ -11,6 +11,9 @@ export type ButtonMotionShineLineHeight = 'tight' | 'normal' | 'relaxed';
 export type ButtonMotionShineLetterSpacing = 'tight' | 'normal' | 'wide';
 export type ButtonMotionShineTheme = 'light' | 'dark' | 'high-contrast';
 
+export type ButtonMotionShineMaxWidth =
+  'auto' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '15%' | '30%' | '50%' | '70%' | '100%' | 'none';
+
 export interface ButtonMotionShineProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonMotionShineVariant;
   size?: ButtonMotionShineSize;
@@ -23,5 +26,6 @@ export interface ButtonMotionShineProps extends ButtonHTMLAttributes<HTMLButtonE
   fontWeight?: ButtonMotionShineFontWeight;
   lineHeight?: ButtonMotionShineLineHeight;
   letterSpacing?: ButtonMotionShineLetterSpacing;
+  maxWidth?: ButtonMotionShineMaxWidth;
   theme?: ButtonMotionShineTheme;
 }

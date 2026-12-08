@@ -11,6 +11,9 @@ export type ButtonLineHeight = 'tight' | 'normal' | 'relaxed';
 export type ButtonLetterSpacing = 'tight' | 'normal' | 'wide';
 export type ButtonTheme = 'light' | 'dark' | 'high-contrast';
 
+export type ButtonMaxWidth =
+  'auto' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '15%' | '30%' | '50%' | '70%' | '100%' | 'none';
+
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
@@ -23,5 +26,6 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   fontWeight?: ButtonFontWeight;
   lineHeight?: ButtonLineHeight;
   letterSpacing?: ButtonLetterSpacing;
+  maxWidth?: ButtonMaxWidth;
   theme?: ButtonTheme;
 }

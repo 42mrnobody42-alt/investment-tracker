@@ -23,6 +23,7 @@ export function ButtonMotionWave({
   children,
   onClick,
   theme,
+  maxWidth = 'auto',
   radius = 'md',
   shadow = 'sm',
   fontFamily = 'sans',
@@ -49,6 +50,13 @@ export function ButtonMotionWave({
     onClick?.(e);
   };
 
+  const maxWidthClass = (() => {
+    if (!maxWidth || maxWidth === 'auto') return '';
+    if (maxWidth === 'none') return styles.mwNone;
+    if (maxWidth.endsWith('%')) return styles[`mwP${maxWidth.replace('%', '')}`];
+    return styles[`mw${cap(maxWidth)}`];
+  })();
+
   const classes = [
     styles.button,
     styles[variant],
@@ -60,6 +68,7 @@ export function ButtonMotionWave({
     styles[`lh${cap(lineHeight)}`],
     styles[`ls${cap(letterSpacing)}`],
     fontSize ? styles[`fs${fontSize === '2xl' ? '2xl' : cap(fontSize)}`] : '',
+    maxWidthClass,
     className,
   ]
     .filter((c): c is string => Boolean(c))
@@ -72,6 +81,7 @@ export function ButtonMotionWave({
       disabled={disabled || loading}
       aria-busy={loading}
       data-theme={theme}
+      data-max-width={maxWidth}
       onClick={handleClick}
       {...rest}
     >
