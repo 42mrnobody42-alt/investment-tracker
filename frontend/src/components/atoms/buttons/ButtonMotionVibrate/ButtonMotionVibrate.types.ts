@@ -1,5 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
+import type { TruncateLineClampLines } from '../../Utilities/TruncateLineClamp/TruncateLineClamp.types';
+
 export type ButtonMotionVibrateVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonMotionVibrateSize = 'xxs' | 'xs' | 's' | 'm' | 'l' | 'xl' | 'xxl';
 export type ButtonMotionVibrateRadius = 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'none';
@@ -10,6 +12,12 @@ export type ButtonMotionVibrateFontWeight = 'regular' | 'medium' | 'semibold' | 
 export type ButtonMotionVibrateLineHeight = 'tight' | 'normal' | 'relaxed';
 export type ButtonMotionVibrateLetterSpacing = 'tight' | 'normal' | 'wide';
 export type ButtonMotionVibrateTheme = 'light' | 'dark' | 'high-contrast';
+
+export type ButtonMotionVibrateMaxWidth =
+  'auto' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '15%' | '30%' | '50%' | '70%' | '100%' | 'none';
+
+export type ButtonMotionVibrateTruncateType = 'none' | 'tooltip' | 'lineclamp';
+export type ButtonMotionVibrateTruncateLines = TruncateLineClampLines;
 
 export interface ButtonMotionVibrateProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonMotionVibrateVariant;
@@ -23,5 +31,8 @@ export interface ButtonMotionVibrateProps extends ButtonHTMLAttributes<HTMLButto
   fontWeight?: ButtonMotionVibrateFontWeight;
   lineHeight?: ButtonMotionVibrateLineHeight;
   letterSpacing?: ButtonMotionVibrateLetterSpacing;
+  maxWidth?: ButtonMotionVibrateMaxWidth;
+  truncateType?: ButtonMotionVibrateTruncateType;
+  truncateLines?: ButtonMotionVibrateTruncateLines;
   theme?: ButtonMotionVibrateTheme;
 }

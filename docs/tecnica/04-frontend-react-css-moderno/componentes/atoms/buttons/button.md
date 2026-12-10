@@ -39,7 +39,24 @@ import { Button } from '@components/atoms/Button';
 - **Barrel export** en `index.ts`.
 - Alias `@components` para importar desde otros módulos.
 
-## Pendiente en FT-003
+## Estado actual (TS-145)
+
+- Tests unitarios: pendientes (se añadirán en FT-003).
+- Stories de Storybook: **completadas** (6 stories por dispositivo + 4 stories de truncado: `TruncateTooltip`, `TruncateLineClamp2`, `TruncateLineClamp4`, `TruncateNone`).
+- Variantes adicionales y estados: pendientes (FT-003).
+- Tokens: **completados** (TS-017 + TS-144). El botón consume tokens de `branding/` (0 hardcodeado).
+
+## Truncado (TS-145)
+
+El botón soporta 3 tipos de truncado vía `truncateType`:
+
+- **`tooltip`** (default): 1 línea + `...` + tooltip nativo (`title`) al hover. El botón **no crece verticalmente**.
+- **`lineclamp`**: N líneas (`truncateLines` 1-4) + `...`. El botón **crece verticalmente** hasta N líneas.
+- **`none`**: sin truncado.
+
+**Componentes**: `TruncateTooltip` (`Utilities/TruncateTooltip/`) y `TruncateLineClamp` (`Utilities/TruncateLineClamp/`).
+
+**Ancho máximo**: el `maxWidth` del botón (tokens `xs`-`xl`, porcentajes, `none`, `auto`) se aplica como `width` + `maxWidth` inline en el `<button>`. El host del truncate recibe el mismo `maxWidth` para que el texto se corte al ancho del botón.
 
 - Tests unitarios (`Button.test.tsx`).
 - Stories de Storybook (`Button.stories.tsx`).

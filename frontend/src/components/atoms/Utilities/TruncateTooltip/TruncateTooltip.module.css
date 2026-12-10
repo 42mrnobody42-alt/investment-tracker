@@ -1,0 +1,7 @@
+/* TruncateTooltip — host del componente.
+   La clase .truncateText (display: block + ellipsis + nowrap) viene de
+   branding/utilities/truncate.css. */
+.host {
+  min-width: 0;
+  max-width: 100%;
+}

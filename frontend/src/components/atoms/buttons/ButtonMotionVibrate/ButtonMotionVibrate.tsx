@@ -2,6 +2,8 @@ import styles from './ButtonMotionVibrate.module.css';
 
 import { useEffect, useRef, useState } from 'react';
 
+import { TruncateLineClamp } from '../../Utilities/TruncateLineClamp';
+import { TruncateTooltip } from '../../Utilities/TruncateTooltip';
 import type { ButtonMotionVibrateProps } from './ButtonMotionVibrate.types';
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -16,6 +18,9 @@ export function ButtonMotionVibrate({
   children,
   onClick,
   theme,
+  maxWidth = 'auto',
+  truncateType = 'tooltip',
+  truncateLines = 2,
   radius = 'md',
   shadow = 'sm',
   fontFamily = 'sans',
@@ -31,6 +36,13 @@ export function ButtonMotionVibrate({
 
   useEffect(() => () => timers.current.forEach((t) => clearTimeout(t)), []);
 
+  const maxWidthClass = (() => {
+    if (!maxWidth || maxWidth === 'auto') return '';
+    if (maxWidth === 'none') return styles.mwNone;
+    if (maxWidth.endsWith('%')) return styles[`mwP${maxWidth.replace('%', '')}`];
+    return styles[`mw${cap(maxWidth)}`];
+  })();
+
   const classes = [
     styles.button,
     styles[variant],
@@ -43,10 +55,22 @@ export function ButtonMotionVibrate({
     styles[`ls${cap(letterSpacing)}`],
     fontSize ? styles[`fs${fontSize === '2xl' ? '2xl' : cap(fontSize)}`] : '',
     isVibrating ? styles.vibrating : '',
+    maxWidthClass,
     className,
   ]
     .filter((c): c is string => Boolean(c))
     .join(' ');
+
+  const labelText = typeof children === 'string' ? children : undefined;
+
+  const labelClasses = styles.label;
+
+  const truncateMaxWidth = (() => {
+    if (!maxWidth || maxWidth === 'auto') return undefined;
+    if (maxWidth === 'none') return 'none';
+    if (maxWidth.endsWith('%')) return maxWidth;
+    return `var(--button-max-width-${maxWidth})`;
+  })();
 
   return (
     <button
@@ -55,6 +79,7 @@ export function ButtonMotionVibrate({
       disabled={disabled || loading}
       aria-busy={loading}
       data-theme={theme}
+      data-max-width={maxWidth}
       data-vibrate-count={clickCount}
       onClick={(e) => {
         // Forzar re-disparo: quitar clase, reflow, poner clase
@@ -70,8 +95,19 @@ export function ButtonMotionVibrate({
         onClick?.(e);
       }}
       {...rest}
+      style={{ width: truncateMaxWidth, maxWidth: truncateMaxWidth }}
     >
-      <span className={styles.label}>{children}</span>
+      {truncateType === 'tooltip' && (
+        <TruncateTooltip className={labelClasses} maxWidth={truncateMaxWidth}>
+          {labelText ?? children}
+        </TruncateTooltip>
+      )}
+      {truncateType === 'lineclamp' && (
+        <TruncateLineClamp lines={truncateLines} maxWidth={truncateMaxWidth}>
+          {children}
+        </TruncateLineClamp>
+      )}
+      {truncateType === 'none' && <span className={labelClasses}>{children}</span>}
     </button>
   );
 }

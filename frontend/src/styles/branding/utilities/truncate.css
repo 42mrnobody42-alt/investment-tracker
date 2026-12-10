@@ -1,0 +1,42 @@
+/* truncate.css — Utilidades de corte de texto.
+   Fuente de verdad: branding/utilities/. */
+
+/* TruncateLineClamp: corte por N líneas con line-clamp.
+   display: -webkit-box + -webkit-line-clamp + overflow: hidden.
+   Sin width: 100% para no forzar el ancho del padre. */
+.truncate,
+.truncate-2,
+.truncate-3,
+.truncate-4 {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+}
+
+.truncate-2 {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.truncate-3 {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.truncate-4 {
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+
+/* TruncateTooltip / lines=1: corte en 1 línea con ellipsis.
+   display: block ocupa el 100% del padre (el botón),
+   que ya tiene max-width. Sin width: 100% para no forzar
+   el ancho del padre del botón. */
+.truncateText {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

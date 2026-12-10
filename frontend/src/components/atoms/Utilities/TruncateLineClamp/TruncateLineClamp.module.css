@@ -1,0 +1,7 @@
+/* TruncateLineClamp — host del componente.
+   Las clases .truncate-2/3/4 y .truncateText vienen de
+   branding/utilities/truncate.css. */
+.truncateHost {
+  min-width: 0;
+  max-width: 100%;
+}

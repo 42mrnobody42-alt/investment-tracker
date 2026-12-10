@@ -178,6 +178,7 @@ Solo se listan las ramas relevantes al frontend y a los contenedores. Las ramas 
             - `Button.test.tsx` - Pruebas unitarias
             - `Button.stories.tsx` - Stories Default/Variants/States/Responsive/Dark
             - `index.ts` - Barrel export
+          - **`ButtonMotionWave/`** - Botón con anillos expansivos al hover/click (ver §24.3.1)
           - **`Input/`** - Mismo patrón (.tsx, .module.css, .types.ts, .test.tsx, .stories.tsx, index.ts)
           - **`Textarea/`** - Mismo patrón
           - **`Select/`** - Mismo patrón
@@ -195,7 +196,6 @@ Solo se listan las ramas relevantes al frontend y a los contenedores. Las ramas 
           - **`CursorFollower/`** - Cursor personalizado que sigue al mouse (ver §24.3.4)
           - **`ScrollRevealText/`** - Titular/párrafo que se ilumina palabra a palabra con el scroll (ver §24.3)
           - **`AuraBackground/`** - Fondo con gradientes radiales animados (ver §24.3.3)
-          - **`SineWaveButton/`** - Botón con anillos expansivos al hover/click (ver §24.3.1)
         - **`molecules/`**
           - **`Modal/`** - Modal con variantes info/warning/error/success/confirm
           - **`Toast/`** - Toast con variantes y aria-live
@@ -283,7 +283,7 @@ Solo se listan las ramas relevantes al frontend y a los contenedores. Las ramas 
           - **Motion (ver §24)**:
             - `useLenisScroll.ts` - Smooth scroll global enlazado al ticker de GSAP
             - `useCursorFollower.ts` - Cursor personalizado con `gsap.quickTo()`
-            - `useSineWaveButton.ts` - Anillos expansivos al hover/click
+            - `useButtonMotionWave.ts` - Anillos expansivos al hover/click
             - `useTextReveal.ts` - Titulares que se iluminan palabra a palabra con el scroll
             - `useMarquee.ts` - Cinta infinita con `translateX` (o `translateY`)
             - `useAuraBackground.ts` - Gradientes radiales animados
@@ -345,7 +345,8 @@ Solo se listan las ramas relevantes al frontend y a los contenedores. Las ramas 
         - `animations.css` - Keyframes reutilizables
         - `print.css` - Estilos de impresión
         - **`themes/`** - light.css, dark.css, high-contrast.css
-        - **`mixins/`** - container.css, focus-ring.css, truncate.css
+        - **`utilities/`** (dentro de `branding/`) - container.css, truncate.css
+        - **`branding/utilities/`** - Utilidades CSS reutilizables (TS-145): `container.css` (container-type + container-name) y `truncate.css` (corte de texto: `.truncateText` 1 línea, `.truncate-2/3/4` N líneas). Se consumen vía `Container`, `TruncateTooltip` y `TruncateLineClamp`.
     - **`tests/`** - Pruebas del frontend
       - **`unit/`** - setup.ts, mocks/
       - **`integration/`** - login.flow, consulta.flow, edicion.flow
@@ -510,7 +511,7 @@ Definidos en §24. Se listan aquí para que la jerarquía del Design System qued
 - `CursorFollower/` — cursor personalizado que sigue al mouse. Ver §24.3.4.
 - `ScrollRevealText/` — titular que se ilumina palabra a palabra con el scroll. Ver §24.3.
 - `AuraBackground/` — fondo con gradientes radiales animados. Ver §24.3.3.
-- `SineWaveButton/` — botón con anillos expansivos al hover/click. Átomo independiente, **no** extiende `Button`. Ver §24.3.1.
+- `ButtonMotionWave/` — botón con anillos expansivos al hover/click. Átomo independiente, **no** extiende `Button`. Ver §24.3.1.
 
 **Moléculas:**
 
@@ -605,7 +606,7 @@ Los efectos definidos en §24 se integran en las **secciones existentes** de `in
 | `CómoFunciona`        | `ScrollRevealText` en cada paso + `Parallax` suave en las ilustraciones.                  |
 | `Partners`            | `Marquee` con los logos duplicados (uno hacia cada dirección si aplica).                  |
 | `CasosExito`          | `RevealOnScroll` + `Parallax` en las imágenes destacadas.                                 |
-| CTAs (cualquiera)     | `SineWaveButton` con `trigger="hover"` o `"click"` según el caso.                         |
+| CTAs (cualquiera)     | `ButtonMotionWave` con `trigger="hover"` o `"click"` según el caso.                       |
 
 Reglas:
 
@@ -1115,7 +1116,7 @@ server: {
 13. Si detecta contradicción entre documentos, señalarla y proponer la corrección en el mismo PR.
 14. Cuando se cree una vista, agregar su story, sus tests y su entrada i18n en el mismo PR.
 15. **Motion**: nunca escribir animaciones inline en vistas. Todo va por hooks de `shared/hooks/` (§24.2). Si ya existe un hook, reutilizarlo. Reglas completas en §24.7.
-16. **`SineWaveButton` no hereda de `Button`**: es un átomo independiente (§24.3.1). Si se necesita compartir estilos, extraer un `useButtonStyles` compartido.
+16. **`ButtonMotionWave` no hereda de `Button`**: es un átomo independiente (§24.3.1). Si se necesita compartir estilos, extraer un `useButtonStyles` compartido.
 
 ---
 
@@ -1162,7 +1163,7 @@ server: {
 - **Motion**: animar `width`, `height`, `top`, `left`, `margin`, `box-shadow` o dejar `will-change` permanente.
 - **Motion**: instanciar Lenis o `ScrollTrigger` dentro de vistas individuales. Debe ir en `SmoothScrollProvider` (§24.4).
 - **Motion**: hardcodear colores, tamaños, formas o velocidades en los componentes de motion. Todo por props con tokens.
-- **Motion**: extender `Button` para crear `SineWaveButton`. Es un átomo independiente (§24.3.1).
+- **Motion**: extender `Button` para crear `ButtonMotionWave`. Es un átomo independiente (§24.3.1).
 - **Motion**: crear animaciones sin respetar `prefers-reduced-motion: reduce`.
 
 ---
@@ -1320,25 +1321,27 @@ Reglas:
 
 Todo efecto de movimiento reutilizable se encapsula en un hook. Ninguna vista ni componente implementa la lógica directamente.
 
-| Hook                   | Responsabilidad                                                                                                                             | Efecto de referencia                     |
-| :--------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ | :--------------------------------------- |
-| `useLenisScroll.ts`    | Inicializa Lenis, lo enlaza al `gsap.ticker` y a `ScrollTrigger.update`. Devuelve la instancia y un `scrollTo(target)`.                     | Scroll suave global.                     |
-| `useCursorFollower.ts` | Crea y anima un elemento que sigue al cursor con `gsap.quickTo()` (spring suave). Devuelve la `ref` que debe montarse.                      | Cursor personalizado de Alyssa.          |
-| `useSineWaveButton.ts` | Dispara una timeline de N anillos expansivos concéntricos con `stagger` al `hover` o `click`. Recibe la `ref` del botón y la configuración. | Botones con onda al hover/click.         |
-| `useTextReveal.ts`     | Divide un titular en palabras y anima `color` de muted → primary palabra por palabra con `ScrollTrigger` + `scrub`.                         | Titulares que se iluminan con el scroll. |
-| `useMarquee.ts`        | Anima un track duplicado con `translateX` infinito. Acepta `speed`, `direction`, `pauseOnHover`, `gap` y `repeat`.                          | Cintas móviles.                          |
-| `useAuraBackground.ts` | Anima uno o varios gradientes radiales que se desplazan según la configuración recibida.                                                    | Campos de luz / Aura.                    |
-| `useParallax.ts`       | Aplica `y` u `x` proporcional al scroll con `ScrollTrigger.scrub`.                                                                          | Parallax genérico.                       |
-| `useRevealOnScroll.ts` | Animación de entrada (fade + translateY) para secciones y tarjetas. Reemplaza a AOS.                                                        | Scroll reveal estándar.                  |
+| Hook                     | Responsabilidad                                                                                                                             | Efecto de referencia                     |
+| :----------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ | :--------------------------------------- |
+| `useLenisScroll.ts`      | Inicializa Lenis, lo enlaza al `gsap.ticker` y a `ScrollTrigger.update`. Devuelve la instancia y un `scrollTo(target)`.                     | Scroll suave global.                     |
+| `useCursorFollower.ts`   | Crea y anima un elemento que sigue al cursor con `gsap.quickTo()` (spring suave). Devuelve la `ref` que debe montarse.                      | Cursor personalizado de Alyssa.          |
+| `useButtonMotionWave.ts` | Dispara una timeline de N anillos expansivos concéntricos con `stagger` al `hover` o `click`. Recibe la `ref` del botón y la configuración. | Botones con onda al hover/click.         |
+| `useTextReveal.ts`       | Divide un titular en palabras y anima `color` de muted → primary palabra por palabra con `ScrollTrigger` + `scrub`.                         | Titulares que se iluminan con el scroll. |
+| `useMarquee.ts`          | Anima un track duplicado con `translateX` infinito. Acepta `speed`, `direction`, `pauseOnHover`, `gap` y `repeat`.                          | Cintas móviles.                          |
+| `useAuraBackground.ts`   | Anima uno o varios gradientes radiales que se desplazan según la configuración recibida.                                                    | Campos de luz / Aura.                    |
+| `useParallax.ts`         | Aplica `y` u `x` proporcional al scroll con `ScrollTrigger.scrub`.                                                                          | Parallax genérico.                       |
+| `useRevealOnScroll.ts`   | Animación de entrada (fade + translateY) para secciones y tarjetas. Reemplaza a AOS.                                                        | Scroll reveal estándar.                  |
 
 Reglas:
 
 - Todos los hooks respetan `prefers-reduced-motion: reduce` (ver §24.7).
 - Todos los hooks devuelven `ref` tipadas (`RefObject<HTMLElement>`) y nunca manipulan el DOM por `querySelector`.
 - Todos los hooks limpian sus timelines y listeners en el cleanup (garantizado por `useGSAP()`).
-- Todos los hooks detectan capacidades del dispositivo: `useCursorFollower` y `useSineWaveButton` (modo `hover`) solo se activan si `matchMedia('(hover: hover) and (pointer: fine)')` es verdadero (no en táctil).
+- Todos los hooks detectan capacidades del dispositivo: `useCursorFollower` y `useButtonMotionWave` (modo `hover`) solo se activan si `matchMedia('(hover: hover) and (pointer: fine)')` es verdadero (no en táctil).
 
 ### 24.3 Componentes obligatorios
+
+> **Truncado (TS-145)**: los botones soportan `truncateType` (`none` | `tooltip` | `lineclamp`) y `truncateLines` (1-4). `tooltip` usa `TruncateTooltip` (1 línea + tooltip nativo); `lineclamp` usa `TruncateLineClamp` (N líneas). El `maxWidth` del botón se pasa al host del truncate para que el texto se corte al ancho del botón.
 
 Ubicados según la jerarquía del Design System (§4). **Todos los componentes de motion son altamente configurables por props** para que puedan reutilizarse en cualquier vista sin duplicar código.
 
@@ -1348,7 +1351,7 @@ Ubicados según la jerarquía del Design System (§4). **Todos los componentes d
 | `ScrollRevealText` | `components/atoms/ScrollRevealText/` | Átomo    | Titular o párrafo que se ilumina palabra por palabra con el scroll.                                                                           |
 | `Marquee`          | `components/molecules/Marquee/`      | Molécula | Cinta de texto, íconos o imágenes con desplazamiento infinito.                                                                                |
 | `AuraBackground`   | `components/atoms/AuraBackground/`   | Átomo    | Fondo con una o varias formas (gradientes, círculos, blobs) animadas.                                                                         |
-| `SineWaveButton`   | `components/atoms/SineWaveButton/`   | Átomo    | Botón independiente que dispara N anillos expansivos al `hover` o `click`. **No es una variante de `Button`**: es un átomo propio con su API. |
+| `ButtonMotionWave` | `components/atoms/ButtonMotionWave/` | Átomo    | Botón independiente que dispara N anillos expansivos al `hover` o `click`. **No es una variante de `Button`**: es un átomo propio con su API. |
 
 Cada componente cumple la estructura obligatoria de §4:
 
@@ -1362,11 +1365,13 @@ components/<nivel>/<ComponentName>/
 └── index.ts
 ```
 
-#### 24.3.1 `SineWaveButton` — API configurable
+#### 24.3.1 `outline.css` — outline (no `ButtonMotionWave`)
+
+> **Nota (TS-145)**: el `outline` vive en `branding/outline.css` (tokens `--outline-width` y `--outline-offset`). No se crea un componente `ButtonMotionWave`; los botones usan `outline` directamente en `:focus-visible`. La API de `ButtonMotionWave` que aparecía antes en esta sección era una propuesta que se descartó.
 
 Átomo independiente. **No** extiende `Button`; es un botón propio con su estilo, su accesibilidad y su animación de onda. Si en el futuro se necesita reutilizar estilos base, se extrae un `useButtonStyles` compartido, nunca se hace herencia de componentes.
 
-Props (`SineWaveButton.types.ts`):
+Props (`ButtonMotionWave.types.ts`):
 
 | Prop           | Tipo                                              | Default                      | Descripción                                                 |
 | :------------- | :------------------------------------------------ | :--------------------------- | :---------------------------------------------------------- |
@@ -1396,7 +1401,7 @@ Reglas de implementación:
 - Si `trigger === 'both'`, se dispara en ambos.
 - Si `prefers-reduced-motion: reduce` o el dispositivo es táctil, no se dispara la onda; el botón conserva su `:hover`/`:active` estándar.
 - `ringCount` se valida entre 1 y 6. Fuera de rango, se hace fallback a 3 y se registra un `console.warn` en desarrollo.
-- El foco visible (`:focus-visible` con `focus-ring` de `styles/mixins/` (creado en TS-145)) es independiente del efecto de onda.
+- El foco visible (`:focus-visible` con `outline` de `branding/outline.css`) es independiente del efecto de onda.
 - Stories obligatorias: `Default`, `Hover`, `Click`, `Both`, `Variants`, `Sizes`, `Loading`, `Disabled`, `RingCount1`, `RingCount6`, `ReducedMotion`, `DarkMode`.
 
 #### 24.3.2 `Marquee` — API configurable
@@ -1567,14 +1572,14 @@ Presupuesto de motion (complementa §13):
 
 - Todos los hooks detectan `window.matchMedia('(prefers-reduced-motion: reduce)')` y, si está activo:
   - `useCursorFollower` no monta el cursor personalizado (se usa el nativo).
-  - `useSineWaveButton` no dispara la onda (queda el `:hover`/`:active` estándar).
+  - `useButtonMotionWave` no dispara la onda (queda el `:hover`/`:active` estándar).
   - `useTextReveal` muestra el texto en su estado final iluminado de inmediato.
   - `useMarquee` detiene el desplazamiento (el contenido se muestra estático).
   - `useAuraBackground` congela las formas en su posición base.
   - `useParallax` y `useRevealOnScroll` aplican el estado final sin transición.
 - El cursor personalizado **nunca** oculta información ni impide la interacción. El cursor nativo se oculta solo con `cursor: none` sobre el `body` y se restaura en inputs, textareas y elementos editables.
 - `CursorFollower` y `AuraBackground` llevan `aria-hidden="true"` y `pointer-events: none`.
-- `SineWaveButton` conserva el foco visible (`:focus-visible` con `focus-ring` de `styles/mixins/` (creado en TS-145)), independientemente del efecto de onda.
+- `ButtonMotionWave` conserva el foco visible (`:focus-visible` con `outline` de `branding/outline.css`), independientemente del efecto de onda.
 - Ninguna animación es la única forma de transmitir información (WCAG 1.3.3, 2.2.2).
 - Los tests E2E de a11y (`tests/e2e/a11y.spec.ts`) deben correr también con `prefers-reduced-motion: reduce` (Playwright permite emularlo).
 
@@ -1591,7 +1596,7 @@ Además de las reglas de §17:
 7. Documentar en el PR la medición de frame budget del efecto (React DevTools Profiler o Chrome Performance).
 8. Actualizar §24.5 si se añade una sección nueva a `initPage` con su efecto correspondiente.
 9. **Nunca hardcodear colores, tamaños, formas o velocidades** en los componentes de motion. Todo se expone por props con tokens y defaults documentados.
-10. **`SineWaveButton` no hereda de `Button`**. Si en el futuro se necesita compartir estilos, se extrae un hook (`useButtonStyles`) y se reutiliza, sin herencia de componentes.
+10. **`ButtonMotionWave` no hereda de `Button`**. Si en el futuro se necesita compartir estilos, se extrae un hook (`useButtonStyles`) y se reutiliza, sin herencia de componentes.
 
 ---
 

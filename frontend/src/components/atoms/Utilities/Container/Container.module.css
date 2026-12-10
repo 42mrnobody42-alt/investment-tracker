@@ -1,0 +1,46 @@
+/* Container — estilos de demostración para la story.
+   Los tokens vienen de branding/utilities/container.css.
+   Las clases usan camelCase (selector-class-pattern exige ^[a-z][a-zA-Z0-9]*$). */
+.host {
+  display: block;
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 2px solid var(--color-brand-primary);
+  border-radius: var(--radius-md);
+}
+
+.cardKind {
+  min-height: 120px;
+  box-shadow: var(--shadow-sm);
+}
+
+.gridKind {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  min-height: 120px;
+  box-shadow: var(--shadow-md);
+}
+
+.sidebarKind {
+  min-width: 200px;
+  max-width: 280px;
+  min-height: 200px;
+  box-shadow: var(--shadow-lg);
+}
+
+.mainKind {
+  min-height: 300px;
+  box-shadow: var(--shadow-xl);
+}
+
+.headerKind {
+  min-height: 64px;
+  box-shadow: var(--shadow-sm);
+}
+
+.workspaceKind {
+  min-height: 240px;
+  box-shadow: var(--shadow-md);
+}

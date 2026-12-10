@@ -10,21 +10,24 @@ Cada uno es **independiente** y **no extiende `Button`** (`agente-frontend.md`
 
 ## Props comunes
 
-| Prop | Tipo | Default | Descripción |
-| --- | --- | --- | --- |
-| `variant` | `primary \| secondary \| ghost \| danger` | `primary` | Variante visual |
-| `size` | `xxs \| xs \| s \| m \| l \| xl \| xxl` | `m` | Tamaño |
-| `radius` | `none \| sm \| md \| lg \| xl \| full` | `md` | Radio de borde (`--radius-*`) |
-| `shadow` | `none \| xs \| sm \| md \| lg \| xl \| 2xl` | `sm` | Sombra (`--shadow-*`) |
-| `fontFamily` | `sans \| mono` | `sans` | Familia tipográfica |
-| `fontSize` | `xs \| sm \| base \| lg \| xl \| 2xl` | (size) | Tamaño de fuente (`--font-size-*`) |
-| `fontWeight` | `regular \| medium \| semibold \| bold` | `medium` | Peso (`--font-weight-*`) |
-| `lineHeight` | `tight \| normal \| relaxed` | `tight` | Altura de línea (`--line-height-*`) |
-| `letterSpacing` | `tight \| normal \| wide` | `normal` | Espaciado (`--letter-spacing-*`) |
-| `theme` | `light \| dark \| high-contrast` | (hereda) | Aplica `data-theme` en el `<button>` |
-| `loading` | `boolean` | `false` | aria-busy, bloquea interacción |
-| `disabled` | `boolean` | `false` | opacity 0.6, cursor not-allowed |
-| `children` | `ReactNode` | — | Texto o contenido |
+| Prop            | Tipo                                                                             | Default   | Descripción                                                                                            |
+| --------------- | -------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------ |
+| `variant`       | `primary \| secondary \| ghost \| danger`                                        | `primary` | Variante visual                                                                                        |
+| `size`          | `xxs \| xs \| s \| m \| l \| xl \| xxl`                                          | `m`       | Tamaño                                                                                                 |
+| `radius`        | `none \| sm \| md \| lg \| xl \| full`                                           | `md`      | Radio de borde (`--radius-*`)                                                                          |
+| `shadow`        | `none \| xs \| sm \| md \| lg \| xl \| 2xl`                                      | `sm`      | Sombra (`--shadow-*`)                                                                                  |
+| `fontFamily`    | `sans \| mono`                                                                   | `sans`    | Familia tipográfica                                                                                    |
+| `fontSize`      | `xs \| sm \| base \| lg \| xl \| 2xl`                                            | (size)    | Tamaño de fuente (`--font-size-*`)                                                                     |
+| `fontWeight`    | `regular \| medium \| semibold \| bold`                                          | `medium`  | Peso (`--font-weight-*`)                                                                               |
+| `lineHeight`    | `tight \| normal \| relaxed`                                                     | `tight`   | Altura de línea (`--line-height-*`)                                                                    |
+| `letterSpacing` | `tight \| normal \| wide`                                                        | `normal`  | Espaciado (`--letter-spacing-*`)                                                                       |
+| `theme`         | `light \| dark \| high-contrast`                                                 | (hereda)  | Aplica `data-theme` en el `<button>`                                                                   |
+| `loading`       | `boolean`                                                                        | `false`   | aria-busy, bloquea interacción                                                                         |
+| `disabled`      | `boolean`                                                                        | `false`   | opacity 0.6, cursor not-allowed                                                                        |
+| `children`      | `ReactNode`                                                                      | —         | Texto o contenido                                                                                      |
+| `maxWidth`      | `auto \| xs \| sm \| md \| lg \| xl \| 15% \| 30% \| 50% \| 70% \| 100% \| none` | `auto`    | Ancho máximo del botón (`--button-max-width-*`). El texto se trunca a partir de este ancho.            |
+| `truncateType`  | `none \| tooltip \| lineclamp`                                                   | `tooltip` | Tipo de truncado: `tooltip` (1 línea + tooltip nativo), `lineclamp` (N líneas), `none` (sin truncado). |
+| `truncateLines` | `1 \| 2 \| 3 \| 4`                                                               | `2`       | Número de líneas para `lineclamp`. Solo aplica si `truncateType=\"lineclamp\"`.                        |
 
 ## ButtonMotionShine
 
@@ -64,3 +67,20 @@ Cada uno es **independiente** y **no extiende `Button`** (`agente-frontend.md`
 - `prefers-reduced-motion: reduce` desactiva las 3 animaciones y mantiene el
   foco visible.
 - Cero `box-shadow` animado, cero `filter` animado.
+
+## Truncado en los 3 motion buttons (TS-145)
+
+Los 3 componentes soportan las props `truncateType` y `truncateLines`:
+
+- **`truncateType="tooltip"`** (default): el texto se corta a 1 línea con `...` y muestra el texto completo en un tooltip nativo (`title`) al hover. El botón **no crece verticalmente**.
+- **`truncateType="lineclamp"`**: el texto se corta a `truncateLines` líneas (1-4) con `...`. El botón **crece verticalmente** hasta N líneas.
+- **`truncateType="none"`**: sin truncado. El texto se desborda o se corta por `overflow: hidden`.
+
+**Componentes de truncado**:
+
+- `TruncateTooltip` (`Utilities/TruncateTooltip/`) — 1 línea + tooltip nativo. Usa `.truncateText` (display: block + text-overflow: ellipsis).
+- `TruncateLineClamp` (`Utilities/TruncateLineClamp/`) — N líneas. Usa `.truncate-2/3/4` (display: -webkit-box + -webkit-line-clamp).
+
+**Ancho máximo**: el `maxWidth` del botón (tokens `xs`-`xl`, porcentajes, `none`, `auto`) se pasa al host del truncate para que el texto se corte al ancho del botón. El botón mide el `maxWidth` seleccionado (inline `width` + `maxWidth`), y el host del truncate hereda ese ancho.
+
+**Stories**: `TruncateTooltip`, `TruncateLineClamp2`, `TruncateLineClamp4`, `TruncateNone` en cada uno de los 3 motion buttons.

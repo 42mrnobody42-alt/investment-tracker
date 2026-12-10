@@ -16,6 +16,8 @@
 @import url('./branding/motion-wave.css');
 @import url('./branding/motion-shine.css');
 @import url('./branding/motion-vibrate.css');
+@import url('./branding/utilities/container.css');
+@import url('./branding/utilities/truncate.css');
 @import url('./branding/themes/light.css');
 @import url('./branding/themes/dark.css');
 @import url('./branding/themes/high-contrast.css');

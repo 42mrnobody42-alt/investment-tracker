@@ -1,5 +1,7 @@
 import styles from './Button.module.css';
 
+import { TruncateLineClamp } from '../../Utilities/TruncateLineClamp';
+import { TruncateTooltip } from '../../Utilities/TruncateTooltip';
 import type { ButtonProps } from './Button.types';
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -13,6 +15,9 @@ export function Button({
   className,
   children,
   theme,
+  maxWidth = 'auto',
+  truncateType = 'tooltip',
+  truncateLines = 2,
   radius = 'md',
   shadow = 'sm',
   fontFamily = 'sans',
@@ -22,6 +27,13 @@ export function Button({
   fontSize,
   ...rest
 }: ButtonProps) {
+  const maxWidthClass = (() => {
+    if (!maxWidth || maxWidth === 'auto') return '';
+    if (maxWidth === 'none') return styles.mwNone;
+    if (maxWidth.endsWith('%')) return styles[`mwP${maxWidth.replace('%', '')}`];
+    return styles[`mw${cap(maxWidth)}`];
+  })();
+
   const classes = [
     styles.button,
     styles[variant],
@@ -33,10 +45,22 @@ export function Button({
     styles[`lh${cap(lineHeight)}`],
     styles[`ls${cap(letterSpacing)}`],
     fontSize ? styles[`fs${fontSize === '2xl' ? '2xl' : cap(fontSize)}`] : '',
+    maxWidthClass,
     className,
   ]
     .filter((c): c is string => Boolean(c))
     .join(' ');
+
+  const labelText = typeof children === 'string' ? children : undefined;
+
+  const labelClasses = styles.label;
+
+  const truncateMaxWidth = (() => {
+    if (!maxWidth || maxWidth === 'auto') return undefined;
+    if (maxWidth === 'none') return 'none';
+    if (maxWidth.endsWith('%')) return maxWidth;
+    return `var(--button-max-width-${maxWidth})`;
+  })();
 
   return (
     <button
@@ -45,9 +69,21 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading}
       data-theme={theme}
+      data-max-width={maxWidth}
       {...rest}
+      style={{ width: truncateMaxWidth, maxWidth: truncateMaxWidth }}
     >
-      {children}
+      {truncateType === 'tooltip' && (
+        <TruncateTooltip className={labelClasses} maxWidth={truncateMaxWidth}>
+          {labelText ?? children}
+        </TruncateTooltip>
+      )}
+      {truncateType === 'lineclamp' && (
+        <TruncateLineClamp lines={truncateLines} maxWidth={truncateMaxWidth}>
+          {children}
+        </TruncateLineClamp>
+      )}
+      {truncateType === 'none' && <span className={labelClasses}>{children}</span>}
     </button>
   );
 }

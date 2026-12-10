@@ -72,6 +72,8 @@ export function Button({
 
 Ver también: [`componentes/atoms/button.md`](../componentes/atoms/button.md).
 
+**Props de truncado** (TS-145): `truncateType` (\`none\` | \`tooltip\` | \`lineclamp\`, default \`tooltip\`) y `truncateLines` (1-4, default 2). El botón usa `TruncateTooltip` (1 línea + tooltip nativo) o `TruncateLineClamp` (N líneas) según el tipo. El `maxWidth` del botón (tokens `xs`-`xl`, porcentajes `15%`-`100%`, `none`, `auto`) fuerza el ancho del botón y el texto se trunca a partir de ahí.
+
 ### 4.2 Hook (`shared/hooks/useDebounce.ts`)
 
 ```ts
@@ -124,6 +126,7 @@ export const ASSETS = {
 - **Sin `!important`** (Stylelint lo bloquea).
 - **Sin textos hardcodeados**: usar i18n (`t('namespace.key')`).
 - **CSS Modules** para todo estilo de componente. Sin estilos inline salvo valores dinámicos calculados en runtime.
+- **Utilidades CSS**: `branding/utilities/container.css` (container-type + container-name) y `branding/utilities/truncate.css` (corte de texto). Se importan en `index.css` y `preview.tsx`. No se usan directamente en componentes; se consumen a través de `Container`, `TruncateTooltip` y `TruncateLineClamp`.
 - **Alias obligatorios** para imports internos: `@app`, `@components`, `@views`, `@shared`, `@i18n`, `@styles`.
 - **Commits** con formato `tipo(#N): descripción`. Referenciar el issue con `Closes #N` o `Refs #N`.
 
