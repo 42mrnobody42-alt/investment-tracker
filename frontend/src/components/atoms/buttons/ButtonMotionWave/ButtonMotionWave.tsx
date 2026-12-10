@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 
 import type { MouseEvent } from 'react';
 
+import { TruncateLineClamp } from '../../Utilities/TruncateLineClamp';
+import { TruncateTooltip } from '../../Utilities/TruncateTooltip';
 import type { ButtonMotionWaveProps } from './ButtonMotionWave.types';
 
 interface WaveInstance {
@@ -24,6 +26,8 @@ export function ButtonMotionWave({
   onClick,
   theme,
   maxWidth = 'auto',
+  truncateType = 'tooltip',
+  truncateLines = 2,
   radius = 'md',
   shadow = 'sm',
   fontFamily = 'sans',
@@ -74,6 +78,17 @@ export function ButtonMotionWave({
     .filter((c): c is string => Boolean(c))
     .join(' ');
 
+  const labelText = typeof children === 'string' ? children : undefined;
+
+  const labelClasses = styles.label;
+
+  const truncateMaxWidth = (() => {
+    if (!maxWidth || maxWidth === 'auto') return undefined;
+    if (maxWidth === 'none') return 'none';
+    if (maxWidth.endsWith('%')) return maxWidth;
+    return `var(--button-max-width-${maxWidth})`;
+  })();
+
   return (
     <button
       type={type}
@@ -84,8 +99,19 @@ export function ButtonMotionWave({
       data-max-width={maxWidth}
       onClick={handleClick}
       {...rest}
+      style={{ width: truncateMaxWidth, maxWidth: truncateMaxWidth }}
     >
-      <span className={styles.label}>{children}</span>
+      {truncateType === 'tooltip' && (
+        <TruncateTooltip className={labelClasses} maxWidth={truncateMaxWidth}>
+          {labelText ?? children}
+        </TruncateTooltip>
+      )}
+      {truncateType === 'lineclamp' && (
+        <TruncateLineClamp lines={truncateLines} maxWidth={truncateMaxWidth}>
+          {children}
+        </TruncateLineClamp>
+      )}
+      {truncateType === 'none' && <span className={labelClasses}>{children}</span>}
       {waves.map((w) => (
         <span key={w.id} className={styles.waveWrapper} aria-hidden="true">
           <span

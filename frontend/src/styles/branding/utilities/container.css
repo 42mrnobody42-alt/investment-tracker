@@ -1,0 +1,42 @@
+/* container.css — Contenedores autorizados con container-type y container-name.
+   Fuente de verdad: branding/utilities/.
+   Las reglas @container específicas viven en el CSS Module de cada componente. */
+
+.card-container {
+  container-type: inline-size;
+  container-name: card;
+}
+
+.grid-container {
+  container-type: inline-size;
+  container-name: grid;
+}
+
+.sidebar-container {
+  container-type: inline-size;
+  container-name: sidebar;
+}
+
+.main-container {
+  container-type: inline-size;
+  container-name: main;
+}
+
+.header-container {
+  container-type: inline-size;
+  container-name: header;
+}
+
+.workspace-container {
+  container-type: inline-size;
+  container-name: workspace;
+}
+
+/* Contenedor para truncado de texto (TS-145).
+   width: 100% fuerza al host a ocupar el ancho del padre,
+   para que text-overflow / line-clamp tengan contra qué recortar. */
+.truncate-text-container {
+  container-type: inline-size;
+  container-name: truncate-text;
+  max-width: 100%;
+}

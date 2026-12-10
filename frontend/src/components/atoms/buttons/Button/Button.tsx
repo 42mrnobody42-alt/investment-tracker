@@ -1,5 +1,7 @@
 import styles from './Button.module.css';
 
+import { TruncateLineClamp } from '../../Utilities/TruncateLineClamp';
+import { TruncateTooltip } from '../../Utilities/TruncateTooltip';
 import type { ButtonProps } from './Button.types';
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -14,6 +16,8 @@ export function Button({
   children,
   theme,
   maxWidth = 'auto',
+  truncateType = 'tooltip',
+  truncateLines = 2,
   radius = 'md',
   shadow = 'sm',
   fontFamily = 'sans',
@@ -49,6 +53,15 @@ export function Button({
 
   const labelText = typeof children === 'string' ? children : undefined;
 
+  const labelClasses = styles.label;
+
+  const truncateMaxWidth = (() => {
+    if (!maxWidth || maxWidth === 'auto') return undefined;
+    if (maxWidth === 'none') return 'none';
+    if (maxWidth.endsWith('%')) return maxWidth;
+    return `var(--button-max-width-${maxWidth})`;
+  })();
+
   return (
     <button
       type={type}
@@ -58,10 +71,19 @@ export function Button({
       data-theme={theme}
       data-max-width={maxWidth}
       {...rest}
+      style={{ width: truncateMaxWidth, maxWidth: truncateMaxWidth }}
     >
-      <span className={styles.label} title={labelText}>
-        {children}
-      </span>
+      {truncateType === 'tooltip' && (
+        <TruncateTooltip className={labelClasses} maxWidth={truncateMaxWidth}>
+          {labelText ?? children}
+        </TruncateTooltip>
+      )}
+      {truncateType === 'lineclamp' && (
+        <TruncateLineClamp lines={truncateLines} maxWidth={truncateMaxWidth}>
+          {children}
+        </TruncateLineClamp>
+      )}
+      {truncateType === 'none' && <span className={labelClasses}>{children}</span>}
     </button>
   );
 }

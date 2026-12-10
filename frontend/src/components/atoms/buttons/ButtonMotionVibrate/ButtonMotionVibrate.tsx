@@ -2,6 +2,8 @@ import styles from './ButtonMotionVibrate.module.css';
 
 import { useEffect, useRef, useState } from 'react';
 
+import { TruncateLineClamp } from '../../Utilities/TruncateLineClamp';
+import { TruncateTooltip } from '../../Utilities/TruncateTooltip';
 import type { ButtonMotionVibrateProps } from './ButtonMotionVibrate.types';
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -17,6 +19,8 @@ export function ButtonMotionVibrate({
   onClick,
   theme,
   maxWidth = 'auto',
+  truncateType = 'tooltip',
+  truncateLines = 2,
   radius = 'md',
   shadow = 'sm',
   fontFamily = 'sans',
@@ -59,6 +63,15 @@ export function ButtonMotionVibrate({
 
   const labelText = typeof children === 'string' ? children : undefined;
 
+  const labelClasses = styles.label;
+
+  const truncateMaxWidth = (() => {
+    if (!maxWidth || maxWidth === 'auto') return undefined;
+    if (maxWidth === 'none') return 'none';
+    if (maxWidth.endsWith('%')) return maxWidth;
+    return `var(--button-max-width-${maxWidth})`;
+  })();
+
   return (
     <button
       type={type}
@@ -82,10 +95,19 @@ export function ButtonMotionVibrate({
         onClick?.(e);
       }}
       {...rest}
+      style={{ width: truncateMaxWidth, maxWidth: truncateMaxWidth }}
     >
-      <span className={styles.label} title={labelText}>
-        {children}
-      </span>
+      {truncateType === 'tooltip' && (
+        <TruncateTooltip className={labelClasses} maxWidth={truncateMaxWidth}>
+          {labelText ?? children}
+        </TruncateTooltip>
+      )}
+      {truncateType === 'lineclamp' && (
+        <TruncateLineClamp lines={truncateLines} maxWidth={truncateMaxWidth}>
+          {children}
+        </TruncateLineClamp>
+      )}
+      {truncateType === 'none' && <span className={labelClasses}>{children}</span>}
     </button>
   );
 }

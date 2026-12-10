@@ -325,6 +325,32 @@ visual** de esos valores; no es la fuente de verdad.
 - **Storybook**: representa los tokens en stories (`DesignTokens/Overview`, `Atoms/Button`, etc.) para validación visual.
 - **Regla**: si un token cambia en `branding/`, Storybook lo refleja automáticamente (porque las stories consumen `var(--...)`). No hay que duplicar valores en las stories.
 
+## Utilidades CSS (`branding/utilities/`)
+
+Además de los tokens, `branding/utilities/` contiene 2 archivos de utilidades
+reutilizables:
+
+- `container.css` — `.card-container`, `.grid-container`, `.sidebar-container`,
+  `.main-container` (declaran `container-type: inline-size` + `container-name`).
+- `truncate.css` — `.truncate` (1 línea) y `.truncate-2/3/4` (N líneas).
+
+**Componentes de truncado** (TS-145):
+
+- `Atoms/Utilities/TruncateTooltip` — 1 línea + tooltip nativo (`.truncateText`).
+- `Atoms/Utilities/TruncateLineClamp` — N líneas (`.truncate-2/3/4`).
+
+Los 4 botones (`Button`, `ButtonMotionShine`, `ButtonMotionVibrate`, `ButtonMotionWave`) tienen 4 stories adicionales para validar `truncateType`: `TruncateTooltip`, `TruncateLineClamp2`, `TruncateLineClamp4`, `TruncateNone`.
+
+**Documentación de los componentes**:
+
+- [`componentes/atoms/utilities/container.md`](../../componentes/atoms/utilities/container.md)
+- [`componentes/atoms/utilities/truncate.md`](../../componentes/atoms/utilities/truncate.md)
+
+Estas utilidades se usan en los componentes `Atoms/Utilities/Container` y
+`Atoms/Utilities/Truncate` (stories con Default + DarkMode). Los `@container`
+específicos viven en el CSS Module de cada componente, usando los tokens de
+`space.css` para los umbrales.
+
 ## Configuracion del glob
 
 main.ts busca stories en:

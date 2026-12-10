@@ -16,6 +16,8 @@ import '../src/styles/branding/motion.css';
 import '../src/styles/branding/motion-wave.css';
 import '../src/styles/branding/motion-shine.css';
 import '../src/styles/branding/motion-vibrate.css';
+import '../src/styles/branding/utilities/container.css';
+import '../src/styles/branding/utilities/truncate.css';
 import '../src/styles/branding/themes/light.css';
 import '../src/styles/branding/themes/dark.css';
 import '../src/styles/branding/themes/high-contrast.css';

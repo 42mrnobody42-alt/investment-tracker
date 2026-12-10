@@ -1,10 +1,7 @@
 .button {
   position: relative;
   z-index: var(--z-index-base);
-  display: inline-flex;
-  gap: var(--button-spacing-gap);
-  align-items: center;
-  justify-content: center;
+  display: inline-block;
   min-width: var(--button-min-width-mobile-s);
   max-width: var(--button-max-width-mobile-s);
   padding: var(--button-spacing-padding-m);
@@ -13,7 +10,9 @@
   font-size: var(--button-typography-font-size-m);
   font-weight: var(--button-typography-font-weight);
   line-height: var(--line-height-tight);
+  vertical-align: middle;
   color: var(--color-text-inverse);
+  text-align: center;
   letter-spacing: var(--letter-spacing-normal);
   cursor: pointer;
   background-color: var(--color-brand-primary);
@@ -263,10 +262,9 @@
 .label {
   position: relative;
   z-index: calc(var(--z-index-base) + 1);
+  display: block;
   min-width: 0;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 /* Dos anillos superpuestos:
@@ -399,33 +397,43 @@
 .mwXs {
   max-width: var(--button-max-width-xs);
 }
+
 .mwSm {
   max-width: var(--button-max-width-sm);
 }
+
 .mwMd {
   max-width: var(--button-max-width-md);
 }
+
 .mwLg {
   max-width: var(--button-max-width-lg);
 }
+
 .mwXl {
   max-width: var(--button-max-width-xl);
 }
+
 .mwP15 {
   max-width: var(--button-max-width-p15);
 }
+
 .mwP30 {
   max-width: var(--button-max-width-p30);
 }
+
 .mwP50 {
   max-width: var(--button-max-width-p50);
 }
+
 .mwP70 {
   max-width: var(--button-max-width-p70);
 }
+
 .mwP100 {
   max-width: var(--button-max-width-p100);
 }
+
 .mwNone {
   max-width: var(--button-max-width-none);
 }
