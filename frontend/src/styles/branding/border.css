@@ -1,0 +1,6 @@
+/* border.css — Tokens de borde.
+   Fuente de verdad: branding/. */
+:root,
+[data-theme='light'] {
+  --border-width: 1px;
+}
