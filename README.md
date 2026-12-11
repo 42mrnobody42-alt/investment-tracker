@@ -185,7 +185,6 @@ Este README es la fuente principal del proyecto, pero existen documentos complem
     - [ADR-0005 — Decorador withTheme pendiente](#adr-0005--decorador-withtheme-pendiente)
     - [ADR-0006 — Decorador withI18n pendiente](#adr-0006--decorador-withi18n-pendiente)
     - [ADR-0007 — Decorador withRouter pendiente](#adr-0007--decorador-withrouter-pendiente)
-    - [ADR-0008 — Mixins base de estilos (focus-ring, container, truncate)](#adr-0008--mixins-base-de-estilos-focus-ring-container-truncate)
     - [ADR-0009 — Exclusión temporal de App.tsx en cobertura de tests](#adr-0009--exclusión-temporal-de-apptsx-en-cobertura-de-tests)
   - [Convenciones del Frontend](#convenciones-del-frontend)
 
@@ -1385,7 +1384,7 @@ Los Architecture Decision Records del frontend viven en
 | [ADR-0005](docs/tecnica/04-frontend-react-css-moderno/deuda-tecnica/decorador-with-theme-pendiente.md)  | Decorador `withTheme` pendiente de ThemeProvider                  | 🟡 Pendiente | 2026-10-03 | TS-024 (#629)  |
 | [ADR-0006](docs/tecnica/04-frontend-react-css-moderno/deuda-tecnica/decorador-with-i18n-pendiente.md)   | Decorador `withI18n` pendiente de i18next                         | 🟡 Pendiente | 2026-10-03 | TS-026 (#631)  |
 | [ADR-0007](docs/tecnica/04-frontend-react-css-moderno/deuda-tecnica/decorador-with-router-pendiente.md) | Decorador `withRouter` pendiente de React Router                  | 🟡 Pendiente | 2026-10-03 | TS-070 (#675)  |
-| [ADR-0008](docs/tecnica/04-frontend-react-css-moderno/deuda-tecnica/mixins-base-pendientes.md)          | Mixins base de estilos (focus-ring, container, truncate)          | 🟡 Pendiente | 2026-10-11 | TS-145 (#766)  |
+| ~~ADR-0008~~          | ~~Mixins base de estilos (focus-ring, container, truncate)~~          | ✅ Resuelto | 2026-12-06 | TS-145 (#766)  |
 | [ADR-0009](docs/tecnica/04-frontend-react-css-moderno/deuda-tecnica/exclusiones-cobertura-tests.md)     | Exclusión temporal de `App.tsx` en cobertura de tests             | 🟡 Pendiente | 2026-10-17 | TS-146 (#769)  |
 
 <a id="adr-0001--eslint-9395-eol"></a>
@@ -1464,21 +1463,6 @@ Dos decisiones documentadas en ADR-0002:
 
 📄 **ADR completo**:
 [`docs/tecnica/04-frontend-react-css-moderno/deuda-tecnica/decorador-with-router-pendiente.md`](docs/tecnica/04-frontend-react-css-moderno/deuda-tecnica/decorador-with-router-pendiente.md)
-
-<a id="adr-0008--mixins-base-de-estilos-focus-ring-container-truncate"></a>
-
-#### ADR-0008 — Mixins base de estilos (`focus-ring`, `container`, `truncate`)
-
-> 🟡 **Deuda pendiente — se resuelve en TS-145 (#766)**
-
-**Decisión**: Diferir la creación de los 3 mixins base (`focus-ring`, `container`, `truncate`) hasta TS-145. Mientras no existan, US-007, US-010, US-011, US-013 y US-014 quedan bloqueadas.
-
-**Importancia**: sin `focus-ring` cada componente reinventa el foco visible (riesgo WCAG); sin `container` los breakpoints se duplican en cada componente; sin `truncate` las tablas se rompen con textos largos.
-
-📄 **ADR completo**:
-[`docs/tecnica/04-frontend-react-css-moderno/deuda-tecnica/mixins-base-pendientes.md`](docs/tecnica/04-frontend-react-css-moderno/deuda-tecnica/mixins-base-pendientes.md)
-
-<a id="adr-0009--exclusión-temporal-de-apptsx-en-cobertura-de-tests"></a>
 
 #### ADR-0009 — Exclusión temporal de `App.tsx` en cobertura de tests y a11y
 
@@ -1907,6 +1891,7 @@ impacto real y gatillos de revisión) se documentan en:
         - **`atoms/`** - Átomos
           - **`buttons/`** - Botones (`.tsx`, `.module.css`, `.types.ts`, `.test.tsx`, `.stories.tsx`, `index.ts`): `Button/`, `ButtonMotionShine/`, `ButtonMotionWave/`, `ButtonMotionVibrate/`
           - **`DesignTokens/`** - Catálogo visual de tokens
+          - **`Utilities/`** - Utilidades CSS (`.tsx`, `.module.css`, `.types.ts`, `.stories.tsx`, `index.ts`): `Truncate/`, `Container/`
         - **`layout/`** - Layout (pendiente)
         - **`molecules/`** - Moléculas (pendiente)
         - **`organisms/`** - Organismos (pendiente)
@@ -1917,6 +1902,7 @@ impacto real y gatillos de revisión) se documentan en:
         - `index.css` - Entry point
         - `app/app.css` - Estilos del starter
         - **`branding/`** - Design tokens (17 archivos): `colors.css`, `typography.css`, `space.css`, `breakpoint.css`, `grid.css`, `z-index.css`, `radius.css`, `shadow.css`, `card.css`, `table.css`, `alert.css`, `opacity.css`, `outline.css`, `scale.css`, `motion.css`, `motion-wave.css`, `motion-shine.css`, `motion-vibrate.css`, `themes/{light,dark,high-contrast}.css`
+        - **`branding/utilities/`** - Utilidades CSS: `container.css`, `truncate.css`
         - **`fuentes/`** - Fuentes self-hosted: `fuentes.css` + `.woff2` (Inter + JetBrains Mono)
       - **`assets/`** - Iconos técnicos e imágenes acopladas (import de bundler)
   - **`docs/`** - Documentación
@@ -1984,7 +1970,6 @@ impacto real y gatillos de revisión) se documentan en:
           - `decorador-with-theme-pendiente.md` (ADR-0005)
           - `decorador-with-i18n-pendiente.md` (ADR-0006)
           - `decorador-with-router-pendiente.md` (ADR-0007)
-          - `mixins-base-pendientes.md` (ADR-0008)
           - `exclusiones-cobertura-tests.md` (ADR-0009)
         - **`convenciones/`**
           - `convenciones.md` - Convenciones de código del frontend

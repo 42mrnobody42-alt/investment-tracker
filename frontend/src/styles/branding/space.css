@@ -22,6 +22,7 @@
   --button-spacing-padding-xxl: 20px 48px;
 
   /* Button width limits por breakpoint (TS-145). */
+
   /* Cálculo mobile: 3 botones con gap y padding en el ancho más pequeño. */
   --button-min-width-mobile-s: calc(
     (100vw - (var(--space-2) * 2) - (var(--button-spacing-gap) * 2)) / 3

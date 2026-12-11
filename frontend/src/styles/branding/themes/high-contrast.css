@@ -14,10 +14,10 @@
   --color-semantic-warning-hover: #4d2500;
   --color-semantic-info: #004d7a;
   --color-semantic-info-hover: #00334d;
-  --color-bg: #ffffff;
-  --color-surface: #ffffff;
-  --color-border: #000000;
-  --color-text: #000000;
+  --color-bg: #fff;
+  --color-surface: #fff;
+  --color-border: #000;
+  --color-text: #000;
   --color-text-muted: #1a1a1a;
-  --color-text-inverse: #ffffff;
+  --color-text-inverse: #fff;
 }

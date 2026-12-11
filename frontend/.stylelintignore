@@ -25,5 +25,5 @@ public/
 
 *.min.css
 
-# CSS generados por Style Dictionary (build:tokens) — no se editan a mano
-src/styles/branding/**/*.css
+# CSS de branding/: se editan a mano (Style Dictionary se retiró en TS-148).
+# Ya NO se excluyen; deben pasar por Stylelint.
